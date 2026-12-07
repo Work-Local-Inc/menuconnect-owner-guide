@@ -13,7 +13,7 @@
    generate.mjs overwrites these four lines per site; the values below are the
    valid standalone defaults for hand-editing.
    -------------------------------------------------------------------------- */
-const MENU_URL = "#";
+const MENU_URL = "https://www.restaurantlogin.com/ordering/restaurant/menu?company_uid=cbb39035-8d59-4f86-94f7-8fae05728df3&restaurant_uid=aa58859b-a1b8-44ed-8d83-d7e5a2262036";
 const DEFAULT_LOCALE = "fr";
 const SITE_LOCALES = ["fr","en"];
 const GA_ID = null;

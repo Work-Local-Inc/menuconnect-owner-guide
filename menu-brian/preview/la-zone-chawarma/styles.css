@@ -150,7 +150,6 @@ a:focus-visible, button:focus-visible {
 .rail > * { flex: 0 0 clamp(240px, 72vw, 300px); scroll-snap-align: start; }
 
 
-.deal--featured { grid-column: 1 / -1; }
 @media (min-width: 900px) { .deals-group { display: grid; grid-template-columns: 3fr 2fr; gap: 1.25rem; align-items: start; }
   .deals-group__side { display: grid; gap: 1.25rem; } }
 
