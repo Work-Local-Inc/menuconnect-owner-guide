@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Order Pickup | Joe’s Italian Kitchen</title>
+  <meta name="description" content="Order pinsa, pasta and antipasti for pickup from Joe’s Italian Kitchen. Preview by Menu.ca.">
+  <meta name="theme-color" content="#030303">
+  <link rel="icon" href="assets/favicon.jpg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.jpg">
+  <link rel="preload" href="assets/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="order.css">
+  <script defer src="order.js"></script>
+</head>
+<body class="order-page">
+  <a class="skip" href="#menu-start">Skip to the menu</a>
+
+  <header class="header o-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="Joe’s Italian Kitchen home">
+        <img src="assets/joes-mark.png" width="197" height="200" alt="">
+        <span class="brand-name">Joe’s Italian Kitchen</span>
+      </a>
+      <a class="o-loc-chip" href="#location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span class="lbl">Pickup at</span> <strong data-loc-name>Wellington West</strong>
+      </a>
+      <button class="o-cart-btn" type="button" data-open-cart aria-controls="cart" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="13" rx="2.5"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg>
+        <span class="o-cart-count" data-count data-zero aria-hidden="true">0</span>
+        <span class="sr-only" data-count-label>View your order, empty</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="o-hero" aria-labelledby="order-title">
+      <img src="assets/patio-wellington-800.webp" srcset="assets/patio-wellington-800.webp 800w, assets/patio-wellington.webp 1500w" sizes="100vw" width="800" height="533" alt="" fetchpriority="high">
+      <div class="shell">
+        <span class="eyebrow light">Pickup order</span>
+        <h1 id="order-title">Order pickup from Joe’s</h1>
+        <p>Choose your kitchen, tap what you’d like, and pick a time. We’ll have it ready.</p>
+      </div>
+    </section>
+
+    <section class="o-location" id="location" aria-labelledby="loc-title">
+      <div class="shell">
+        <h2 class="o-label" id="loc-title">Pick up from</h2>
+        <fieldset class="seg" aria-labelledby="loc-title">
+          <label class="seg-opt"><input type="radio" name="loc" value="almonte"><span><strong>Almonte</strong><small>7 Mill Street</small></span></label>
+          <label class="seg-opt"><input type="radio" name="loc" value="wellington" checked><span><strong>Wellington West</strong><small>1323 Wellington St W</small></span></label>
+          <label class="seg-opt"><input type="radio" name="loc" value="preston"><span><strong>Preston Street</strong><small>330 Preston Street</small></span></label>
+        </fieldset>
+        <p class="o-loc-line">Pickup at <strong data-loc-full>Joe’s Wellington West</strong>, <span data-loc-addr>1323 Wellington Street West, Ottawa</span></p>
+        <p class="o-loc-note" data-loc-note hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          <span>This preview uses the Wellington West menu and prices.</span>
+        </p>
+      </div>
+    </section>
+
+    <nav class="cat-bar" aria-label="Menu sections">
+      <div class="shell cat-scroll" data-cat-scroll>
+          <a href="#antipasti">Antipasti</a>
+          <a href="#insalata">Insalata</a>
+          <a href="#pasta">Pasta</a>
+          <a href="#pinsa">Pinsa</a>
+          <a href="#dessert">Dessert</a>
+          <a href="#add-ons">Add Ons</a>
+          <a href="#lunch">Lunch</a>
+          <a href="#kids-menu">Kids Menu</a>
+      </div>
+    </nav>
+
+    <div class="shell o-layout">
+      <div class="o-menu" id="menu-start" tabindex="-1">
+<section class="menu-section" id="antipasti" aria-labelledby="antipasti-title" data-section>
+  <h2 id="antipasti-title">Antipasti</h2>
+  <figure class="cat-banner"><img src="assets/antipasti.webp" width="960" height="500" alt="Antipasti in terracotta bowls at Joe’s" loading="lazy"><figcaption>Start with something to share</figcaption></figure>
+  <div class="items">
+    <article class="item" data-id="antipasti--arancini-cheese" data-name="Arancini Cheese" data-price="1300" data-cat="antipasti">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Arancini Cheese</h3>
+        <p class="item-desc">Arborio risotto cooked in San Marzano tomato sauce, mozzarella and parmigiano, breaded and fried.</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$13.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="antipasti--arancini-cheese" aria-label="Add Arancini Cheese, $13.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="antipasti--mushroom-bruschetta" data-name="Mushroom Bruschetta" data-price="1500" data-cat="antipasti">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Mushroom Bruschetta</h3>
+        <p class="item-desc">Mixed Mushrooms, Fior di latte, rosemary &amp; thyme, parmigiano</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$15.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="antipasti--mushroom-bruschetta" aria-label="Add Mushroom Bruschetta, $15.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="antipasti--tradition-bruschetta" data-name="Tradition Bruschetta" data-price="1500" data-cat="antipasti">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Tradition Bruschetta</h3>
+        <p class="item-desc">Roma Tomatoes, Grana Padano, Olive Oil, Basil, Balsamic Glaze, served on our Pinsa al Forno Bread.</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$15.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="antipasti--tradition-bruschetta" aria-label="Add Tradition Bruschetta, $15.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="antipasti--tuscan-wings" data-name="Tuscan Wings" data-price="2000" data-cat="antipasti">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Tuscan Wings</h3>
+        <p class="item-desc">Herbed crispy Chicken Wings, Served with a side of Bomba Aioli</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$20.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="antipasti--tuscan-wings" aria-label="Add Tuscan Wings, $20.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="antipasti--polpette" data-name="Polpette" data-price="1900" data-cat="antipasti">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Polpette</h3>
+        <p class="item-desc">Italian Style veal, pork and beef meatballs topped with Tomato Sauce, Whipped Ricotta, Grana Padano, served with a side of our Pinsa al Forno Bread</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$19.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="antipasti--polpette" aria-label="Add Polpette, $19.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="antipasti--burrata" data-name="Burrata" data-price="2400" data-cat="antipasti">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Burrata</h3>
+        <p class="item-desc">Burratta cheese, peppered arugula , Roma tomatoes, extra virgin olive oil, balsamic glaze</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$24.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="antipasti--burrata" aria-label="Add Burrata, $24.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="antipasti--roasted-olives" data-name="Roasted Olives" data-price="1200" data-cat="antipasti">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Roasted Olives</h3>
+        <p class="item-desc">Marinated olives, fennel piquante, served with our Pinsa al forno bread</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$12.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="antipasti--roasted-olives" aria-label="Add Roasted Olives, $12.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="antipasti--cheese-board" data-name="Cheese Board" data-price="2800" data-cat="antipasti">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Cheese Board</h3>
+        <p class="item-desc">Italian cheeses, marinated olives, fruit preserve, with al forno bread.</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$28.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="antipasti--cheese-board" aria-label="Add Cheese Board, $28.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="antipasti--salumi-board" data-name="Salumi Board" data-price="3300" data-cat="antipasti">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Salumi Board</h3>
+        <p class="item-desc">Italian meats &amp; cheeses, oven roasted olives and vegetables served with our pinsa al forno bread</p>
+      </div>
+      <img class="item-photo" src="assets/antipasti.webp" width="960" height="500" alt="Italian meats, cheese and olives for the Salumi Board" loading="lazy">
+      </div>
+      <div class="item-foot">
+        <span class="price">$33.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="antipasti--salumi-board" aria-label="Add Salumi Board, $33.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="antipasti--soup-of-the-day" data-name="Soup of the Day" data-price="1000" data-cat="antipasti">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Soup of the Day</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$10.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="antipasti--soup-of-the-day" aria-label="Add Soup of the Day, $10.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="menu-section" id="insalata" aria-labelledby="insalata-title" data-section>
+  <h2 id="insalata-title">Insalata</h2>
+  <div class="items">
+    <article class="item" data-id="insalata--seasonal-greens" data-name="Seasonal Greens" data-price="1000" data-cat="insalata" data-from="1">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Seasonal Greens</h3>
+        <p class="item-desc">Seasonal greens , tomatoes, red onions, parmigiano, house vinaigrette</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$10.00+</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="insalata--seasonal-greens" aria-label="Add Seasonal Greens, From $10.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="insalata--caesar-salad" data-name="Caesar Salad" data-price="1200" data-cat="insalata" data-from="1">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Caesar Salad</h3>
+        <p class="item-desc">Romaine lettuce, traditional caesar dressing, herbed croutons, crispy bacon, &amp; parmigiano</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$12.00+</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="insalata--caesar-salad" aria-label="Add Caesar Salad, From $12.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="insalata--arugula-salad" data-name="Arugula Salad" data-price="1800" data-cat="insalata">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Arugula Salad</h3>
+        <p class="item-desc">Peppered arugula, Grana Padano, merlot-poached pears, candied pecans, &amp; white balsamic vinaigrette topped with citrus</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$18.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="insalata--arugula-salad" aria-label="Add Arugula Salad, $18.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="insalata--goat-cheese-beet" data-name="Goat Cheese &amp; Beet" data-price="2400" data-cat="insalata">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Goat Cheese &amp; Beet</h3>
+        <p class="item-desc">Ruby beets, spinach, baby arugula, pickled red onions, tomatoes, candied pecans, goat cheese, &amp; house vinaigrette</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$24.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="insalata--goat-cheese-beet" aria-label="Add Goat Cheese &amp; Beet, $24.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="menu-section" id="pasta" aria-labelledby="pasta-title" data-section>
+  <h2 id="pasta-title">Pasta</h2>
+  <div class="items">
+    <article class="item" data-id="pasta--lasagna-al-forno" data-name="Lasagna al Forno" data-price="3200" data-cat="pasta">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Lasagna al Forno</h3>
+        <p class="item-desc">Layers of fresh San Marzano Tomato Sauce, Meat Sauce, Mozzarella, Ricotta, Grana Padano</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$32.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pasta--lasagna-al-forno" aria-label="Add Lasagna al Forno, $32.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pasta--linguini-al-frutti-di-mare" data-name="Linguini al Frutti di Mare" data-price="3600" data-cat="pasta">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Linguini al Frutti di Mare</h3>
+        <p class="item-desc">Linguini, with Jumbo Shrimp &amp; Sea Scallops topped with Extra Virgin Olive Oil, Garlic, Crushed Red Pepper, Parmigiana.</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$36.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pasta--linguini-al-frutti-di-mare" aria-label="Add Linguini al Frutti di Mare, $36.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pasta--spaghetti-carbonara" data-name="Spaghetti Carbonara" data-price="2800" data-cat="pasta">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Spaghetti Carbonara</h3>
+        <p class="item-desc">Spaghetti, guanciale, eggs, pecorino, black pepper</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$28.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pasta--spaghetti-carbonara" aria-label="Add Spaghetti Carbonara, $28.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pasta--spaghetti-polpette" data-name="Spaghetti Polpette" data-price="3300" data-cat="pasta">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Spaghetti Polpette</h3>
+        <p class="item-desc">Spaghetti in San Marzano Tomato Sauce with our house made meatballs topped with Grana Padano</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$33.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pasta--spaghetti-polpette" aria-label="Add Spaghetti Polpette, $33.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pasta--spaghetti-aglio-olio" data-name="Spaghetti Aglio Olio" data-price="2600" data-cat="pasta">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Spaghetti Aglio Olio</h3>
+        <p class="item-desc">Spaghetti with garlic, chili flakes, and olive oil. Topped with parmigiano and parsley, served with al forno bread.</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$26.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pasta--spaghetti-aglio-olio" aria-label="Add Spaghetti Aglio Olio, $26.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pasta--pasta-al-limone" data-name="Pasta Al Limone" data-price="2600" data-cat="pasta">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Pasta Al Limone</h3>
+        <p class="item-desc">Linguine with butter, olive oil, freshly squeezed lemon juice, and zest. Topped with parmigiano and parsley, served with al forno bread.</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$26.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pasta--pasta-al-limone" aria-label="Add Pasta Al Limone, $26.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pasta--chicken-parmesan" data-name="Chicken Parmesan" data-price="3400" data-cat="pasta">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Chicken Parmesan</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$34.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pasta--chicken-parmesan" aria-label="Add Chicken Parmesan, $34.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="menu-section" id="pinsa" aria-labelledby="pinsa-title" data-section>
+  <h2 id="pinsa-title">Pinsa</h2>
+  <p class="section-intro">Roman-style pinsa, made with a blend of sourdough, rice, soy and wheat flour.</p>
+  <figure class="cat-banner"><img src="assets/pinsaria.webp" width="900" height="626" alt="Fresh Roman pinsas on trays in Joe’s kitchen, one boxed to go" loading="lazy"><figcaption>Canada’s first certified Pinsaria</figcaption></figure>
+  <div class="items">
+    <article class="item" data-id="pinsa--aloha-joe" data-name="Aloha Joe" data-price="2400" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Aloha Joe</h3>
+        <p class="item-desc">Tomato sauce, Prosciutto Cotto, Double Smoked Bacon, Fresh Pineapple, Mozzarella</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$24.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--aloha-joe" aria-label="Add Aloha Joe, $24.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--cheese-pinsa" data-name="Cheese Pinsa" data-price="2100" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Cheese Pinsa</h3>
+        <p class="item-desc">Tomato sauce, mozzarella, brick cheese, provolone &amp; parmigiano</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$21.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--cheese-pinsa" aria-label="Add Cheese Pinsa, $21.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--giusepinna" data-name="Giusepinna" data-price="2400" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Giusepinna</h3>
+        <p class="item-desc">Tomato sauce, red peppers, mushrooms, artichokes, sundried tomatoes, mozzarella</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$24.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--giusepinna" aria-label="Add Giusepinna, $24.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--joe-carter" data-name="Joe Carter" data-price="2300" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Joe Carter</h3>
+        <p class="item-desc">Tomato sauce, fior di latte, hot sopressata, carmalized onions, basil, calabrian chillis, tomatoes</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$23.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--joe-carter" aria-label="Add Joe Carter, $23.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--joe-cocker" data-name="Joe Cocker" data-price="2300" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Joe Cocker</h3>
+        <p class="item-desc">Tomato sauce, pepperoni, roasted mushrooms &amp; peppers, mozzarella</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$23.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--joe-cocker" aria-label="Add Joe Cocker, $23.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--joe-dimaggio" data-name="Joe Dimaggio" data-price="2300" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Joe Dimaggio</h3>
+        <p class="item-desc">Double smoked bacon, baby spinach, tomato sauce, grape tomatoes, sunny side up egg, pecorino romano, mozzarella</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$23.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--joe-dimaggio" aria-label="Add Joe Dimaggio, $23.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--joe-fraizer" data-name="Joe Fraizer" data-price="2100" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Joe Fraizer</h3>
+        <p class="item-desc">Tomato sauce, Pepperoni, Mozzarella</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$21.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--joe-fraizer" aria-label="Add Joe Fraizer, $21.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--joe-ironstone" data-name="Joe Ironstone" data-price="2300" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Joe Ironstone</h3>
+        <p class="item-desc">Fior di latte, caramelized onions, poached pears, bacon, candied pecans, hot honey drizzle</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$23.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--joe-ironstone" aria-label="Add Joe Ironstone, $23.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--joe-jackson" data-name="Joe Jackson" data-price="2500" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Joe Jackson</h3>
+        <p class="item-desc">Tomato sauce, pepperoni, double smoked bacon, red onion, roasted vegetables, green olives, mozzarella</p>
+      </div>
+      <img class="item-photo" src="assets/pinsa-menu.webp" width="950" height="634" alt="Joe Jackson pinsa with pepperoni, red onion, roasted vegetables and green olives" loading="lazy">
+      </div>
+      <div class="item-foot">
+        <span class="price">$25.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--joe-jackson" aria-label="Add Joe Jackson, $25.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--joe-montana" data-name="Joe Montana" data-price="2400" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Joe Montana</h3>
+        <p class="item-desc">House Meatballs, Pepperoni, Calabrian Chilies, Tomato Sauce, Mozzarella</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$24.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--joe-montana" aria-label="Add Joe Montana, $24.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--joe-theisman" data-name="Joe Theisman" data-price="2300" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Joe Theisman</h3>
+        <p class="item-desc">Zucchini, Roasted Mushrooms, Red Onion, Grape Tomatoes, Basil Pesto, Goat Cheese</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$23.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--joe-theisman" aria-label="Add Joe Theisman, $23.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--joe-walsh" data-name="Joe Walsh" data-price="2600" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Joe Walsh</h3>
+        <p class="item-desc">Basil Pesto, Chicken, Mushrooms, Arugula, Grana Padano, Fior di Latte, Topped with Balsamic Glaze</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$26.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--joe-walsh" aria-label="Add Joe Walsh, $26.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--joey-ramone" data-name="Joey Ramone" data-price="2300" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Joey Ramone</h3>
+        <p class="item-desc">Tomato sauce, fior di latte, olives, anchovies, oregano, basil</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$23.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--joey-ramone" aria-label="Add Joey Ramone, $23.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--margherita" data-name="Margherita" data-price="2000" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Margherita</h3>
+        <p class="item-desc">Tomato sauce, Fior di Latte, basil</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$20.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--margherita" aria-label="Add Margherita, $20.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--mufferaw" data-name="Mufferaw" data-price="2600" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Mufferaw</h3>
+        <p class="item-desc">House sausage, prosciutto, bacon, tomato sauce, fior di latte</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$26.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--mufferaw" aria-label="Add Mufferaw, $26.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--rosalia" data-name="Rosalia" data-price="2200" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Rosalia</h3>
+        <p class="item-desc">Pepperoni, Mixed Peppers, Mushrooms simmered in San Marzano Tomato Sauce</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$22.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--rosalia" aria-label="Add Rosalia, $22.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--sophia-loren" data-name="Sophia Loren" data-price="2600" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Sophia Loren</h3>
+        <p class="item-desc">Tomato Sauce, Fior di Latte, Arugula, Prosciutto, topped with Parmigiano topped with Balsamic Glaze</p>
+      </div>
+      <img class="item-photo" src="assets/sophia-loren-600.webp" width="600" height="400" alt="Sophia Loren pinsa with prosciutto, arugula and balsamic glaze" loading="lazy">
+      </div>
+      <div class="item-foot">
+        <span class="price">$26.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--sophia-loren" aria-label="Add Sophia Loren, $26.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--parbake" data-name="Parbake" data-price="800" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Parbake</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$8.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--parbake" aria-label="Add Parbake, $8.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="pinsa--parbake-gf" data-name="Parbake GF" data-price="1300" data-cat="pinsa">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Parbake GF</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$13.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="pinsa--parbake-gf" aria-label="Add Parbake GF, $13.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="menu-section" id="dessert" aria-labelledby="dessert-title" data-section>
+  <h2 id="dessert-title">Dessert</h2>
+  <div class="items">
+    <article class="item" data-id="dessert--cheesecake" data-name="Cheesecake" data-price="1200" data-cat="dessert">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Cheesecake</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$12.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="dessert--cheesecake" aria-label="Add Cheesecake, $12.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="dessert--tiramisu" data-name="Tiramisu" data-price="1100" data-cat="dessert">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Tiramisu</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$11.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="dessert--tiramisu" aria-label="Add Tiramisu, $11.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="dessert--cannoli" data-name="Cannoli" data-price="1000" data-cat="dessert">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Cannoli</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$10.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="dessert--cannoli" aria-label="Add Cannoli, $10.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="menu-section" id="add-ons" aria-labelledby="add-ons-title" data-section>
+  <h2 id="add-ons-title">Add Ons</h2>
+  <div class="items">
+    <article class="item" data-id="add-ons--add-chicken" data-name="Add Chicken" data-price="800" data-cat="add-ons">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Add Chicken</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$8.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="add-ons--add-chicken" aria-label="Add Add Chicken, $8.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="add-ons--add-scallop" data-name="Add Scallop" data-price="1000" data-cat="add-ons">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Add Scallop</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$10.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="add-ons--add-scallop" aria-label="Add Add Scallop, $10.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="add-ons--add-shrimp" data-name="Add Shrimp" data-price="1000" data-cat="add-ons">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Add Shrimp</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$10.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="add-ons--add-shrimp" aria-label="Add Add Shrimp, $10.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="add-ons--pasta-side-caesar-salad" data-name="Pasta Side Caesar Salad" data-price="400" data-cat="add-ons">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Pasta Side Caesar Salad</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$4.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="add-ons--pasta-side-caesar-salad" aria-label="Add Pasta Side Caesar Salad, $4.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="add-ons--pasta-side-house-salad" data-name="Pasta Side House Salad" data-price="400" data-cat="add-ons">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Pasta Side House Salad</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$4.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="add-ons--pasta-side-house-salad" aria-label="Add Pasta Side House Salad, $4.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="add-ons--garlic-aioli-side" data-name="Garlic Aioli Side" data-price="300" data-cat="add-ons">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Garlic Aioli Side</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$3.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="add-ons--garlic-aioli-side" aria-label="Add Garlic Aioli Side, $3.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="add-ons--bomba-side" data-name="Bomba Side" data-price="300" data-cat="add-ons">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Bomba Side</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$3.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="add-ons--bomba-side" aria-label="Add Bomba Side, $3.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="add-ons--marinara-side" data-name="Marinara Side" data-price="300" data-cat="add-ons">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Marinara Side</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$3.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="add-ons--marinara-side" aria-label="Add Marinara Side, $3.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="menu-section" id="lunch" aria-labelledby="lunch-title" data-section>
+  <h2 id="lunch-title">Lunch</h2>
+  <div class="items">
+    <article class="item" data-id="lunch--caprese" data-name="Caprese" data-price="1800" data-cat="lunch">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Caprese</h3>
+        <p class="item-desc">Tomato, Fior di latte, arugula, pesto</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$18.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="lunch--caprese" aria-label="Add Caprese, $18.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="lunch--italiano" data-name="Italiano" data-price="1900" data-cat="lunch">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Italiano</h3>
+        <p class="item-desc">Sopressata, genoa salami, mortadella, provolone, arugula, tomato, caramelized onion, hot peppers &amp; balsamic glaze</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$19.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="lunch--italiano" aria-label="Add Italiano, $19.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="lunch--polpette" data-name="Polpette" data-price="2000" data-cat="lunch">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Polpette</h3>
+        <p class="item-desc">House meatballs in San Marzano tomato sauce, provolone, caramelized onions &amp; hot peppers</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$20.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="lunch--polpette" aria-label="Add Polpette, $20.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="lunch--pollo-cotto" data-name="Pollo Cotto" data-price="2000" data-cat="lunch">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Pollo Cotto</h3>
+        <p class="item-desc">Chicken breast, prosciutto cotto, provolone, arugula, tomatoes &amp; pesto mayo</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$20.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="lunch--pollo-cotto" aria-label="Add Pollo Cotto, $20.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="lunch--vegetarian" data-name="Vegetarian" data-price="1800" data-cat="lunch">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Vegetarian</h3>
+        <p class="item-desc">Sundried tomatoes, roasted peppers, artichokes, arugula, pickled onions, balsmic glaze &amp; provolone.</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$18.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="lunch--vegetarian" aria-label="Add Vegetarian, $18.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="lunch--pinsa-feature" data-name="Pinsa Feature" data-price="1900" data-cat="lunch">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Pinsa Feature</h3>
+        <p class="item-desc">Chefs Creation</p>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$19.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="lunch--pinsa-feature" aria-label="Add Pinsa Feature, $19.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="menu-section" id="kids-menu" aria-labelledby="kids-menu-title" data-section>
+  <h2 id="kids-menu-title">Kids Menu</h2>
+  <div class="items">
+    <article class="item" data-id="kids-menu--half-cheese-pinsa" data-name="Half Cheese Pinsa" data-price="1000" data-cat="kids-menu">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Half Cheese Pinsa</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$10.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="kids-menu--half-cheese-pinsa" aria-label="Add Half Cheese Pinsa, $10.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="kids-menu--half-pepperoni-pinsa" data-name="Half Pepperoni Pinsa" data-price="1000" data-cat="kids-menu">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Half Pepperoni Pinsa</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$10.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="kids-menu--half-pepperoni-pinsa" aria-label="Add Half Pepperoni Pinsa, $10.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="kids-menu--kids-butter-pasta" data-name="Kids Butter Pasta" data-price="1000" data-cat="kids-menu">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Kids Butter Pasta</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$10.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="kids-menu--kids-butter-pasta" aria-label="Add Kids Butter Pasta, $10.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="kids-menu--kids-spaghetti-with-marinara" data-name="Kids Spaghetti With Marinara" data-price="1000" data-cat="kids-menu">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Kids Spaghetti With Marinara</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$10.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="kids-menu--kids-spaghetti-with-marinara" aria-label="Add Kids Spaghetti With Marinara, $10.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="kids-menu--kids-spaghetti-meatball" data-name="Kids Spaghetti &amp; Meatball" data-price="1400" data-cat="kids-menu">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Kids Spaghetti &amp; Meatball</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$14.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="kids-menu--kids-spaghetti-meatball" aria-label="Add Kids Spaghetti &amp; Meatball, $14.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+    <article class="item" data-id="kids-menu--kids-alfredo" data-name="Kids Alfredo" data-price="1000" data-cat="kids-menu">
+      <div class="item-main">
+      <div class="item-text">
+        <h3 class="item-name">Kids Alfredo</h3>
+      </div>
+      </div>
+      <div class="item-foot">
+        <span class="price">$10.00</span>
+        <div class="qty" data-qty><button class="add-btn" type="button" data-act="add" data-id="kids-menu--kids-alfredo" aria-label="Add Kids Alfredo, $10.00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+      </div>
+
+      <aside class="cart" id="cart" aria-labelledby="cart-title" data-cart>
+        <div class="cart-head">
+          <h2 id="cart-title" tabindex="-1">Your order</h2>
+          <button class="cart-close" type="button" data-close-cart aria-label="Close your order">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <p class="cart-loc">Pickup at <strong data-loc-name>Wellington West</strong>, <span data-loc-addr>1323 Wellington Street West, Ottawa</span></p>
+        <div class="cart-empty" data-cart-empty>
+          <p>Your order is empty.</p>
+          <p>Tap Add on anything you like and it shows up here.</p>
+        </div>
+        <ul class="cart-lines" data-cart-lines aria-label="Items in your order"></ul>
+        <div class="cart-suggest" data-cart-suggest hidden>
+          <p>Something sweet to finish?</p>
+          <div class="chips" data-cart-chips></div>
+        </div>
+        <fieldset class="cart-time">
+          <legend>Pickup time</legend>
+          <label class="radio"><input type="radio" name="when" value="asap" checked> As soon as possible</label>
+          <label class="radio"><input type="radio" name="when" value="later"> Later today</label>
+          <label class="sr-only" for="slot">Choose a pickup time</label>
+          <select class="slot" id="slot" data-slot hidden></select>
+        </fieldset>
+        <div class="cart-foot">
+        <dl class="totals" data-totals>
+          <div><dt>Subtotal</dt><dd data-subtotal>$0.00</dd></div>
+          <div><dt>HST (13%)</dt><dd data-hst>$0.00</dd></div>
+          <div class="grand"><dt>Total</dt><dd data-total>$0.00</dd></div>
+        </dl>
+        <button class="btn btn-primary btn-block" type="button" data-place disabled>Place pickup order</button>
+        <p class="cart-fine">Preview only. No order is sent and nothing is charged.</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="confirm" id="confirm" aria-labelledby="confirm-title" hidden>
+      <div class="shell">
+        <div class="confirm-card">
+          <div class="confirm-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <span class="eyebrow">Pickup order</span>
+          <h2 id="confirm-title" tabindex="-1">Grazie! Here’s your pickup order.</h2>
+          <p class="confirm-preview">This is a preview. No order was sent and nothing was charged.</p>
+          <dl class="confirm-meta">
+            <div><dt>Pick up at</dt><dd data-confirm-where></dd></div>
+            <div><dt>Pickup time</dt><dd data-confirm-when></dd></div>
+          </dl>
+          <ul class="confirm-lines" data-confirm-lines aria-label="Items ordered"></ul>
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd data-confirm-subtotal></dd></div>
+            <div><dt>HST (13%)</dt><dd data-confirm-hst></dd></div>
+            <div class="grand"><dt>Total</dt><dd data-confirm-total></dd></div>
+          </dl>
+          <div class="confirm-actions">
+            <button class="btn btn-primary btn-block" type="button" data-new-order>Start a new order</button>
+            <a class="text-link" href="index.html">Back to Joe’s</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-bar" data-cart-bar hidden>
+    <button class="btn btn-primary" type="button" data-open-cart aria-controls="cart" aria-expanded="false">
+      <span><span class="bar-count" data-bar-count>0</span>&nbsp; View order</span>
+      <span data-bar-total>$0.00</span>
+    </button>
+  </div>
+  <div class="scrim" data-scrim hidden></div>
+
+  <div class="suggest" data-suggest role="region" aria-label="Pairing suggestion" hidden>
+    <div class="suggest-head">
+      <div>
+        <p class="suggest-title" data-suggest-title>Goes well with your pinsa</p>
+        <p class="suggest-sub">From the menu, one tap to add.</p>
+      </div>
+      <button class="suggest-close" type="button" data-suggest-close aria-label="No thanks, close suggestion">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="chips" data-suggest-chips></div>
+  </div>
+
+  <div class="sr-only" aria-live="polite" data-live></div>
+
+  <footer class="footer o-footer">
+    <div class="shell footer-inner">
+      <p class="footer-phones">Almonte 613-256-4033 · Wellington 613-798-1111 · Preston 613-233-4982</p>
+      <nav class="footer-links" aria-label="Joe’s elsewhere">
+        <a href="index.html">Joe’s pickup home</a>
+        <a href="https://joesitaliankitchen.ca/">Joe’s website</a>
+      </nav>
+      <p class="preview-note">Preview by Menu.ca · Menu and prices from Joe’s Wellington West</p>
+    </div>
+  </footer>
+</body>
+</html>
