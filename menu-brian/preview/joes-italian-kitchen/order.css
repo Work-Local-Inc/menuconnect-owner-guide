@@ -297,3 +297,5 @@ body.is-confirmed .o-cart-btn, body.is-confirmed .o-loc-chip { display: none !im
 .o-footer { padding: 1.8rem 0 2rem; }
 @media (max-width: 999px) { body.has-bar .o-footer { padding-bottom: 6.5rem; } }
 @media (max-width: 699px) { .o-header .brand-name { display: none; } }
+
+.o-hero .o-demo { margin-top: 1.2rem; }
