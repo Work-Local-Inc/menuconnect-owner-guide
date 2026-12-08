@@ -355,7 +355,7 @@
     if (t.hasAttribute('data-open-cart')) { e.preventDefault(); openCart(t); return; }
     if (t.hasAttribute('data-close-cart')) { closeCart(); return; }
     if (t.hasAttribute('data-suggest-close')) { hideSuggest(true); return; }
-    if (t.hasAttribute('data-place')) { placeOrder(); return; }
+    if (t.hasAttribute('data-place')) { window.location.href = 'https://order.menuconnect.ca/r/joesitaliankitchen.menuconnect.ca/order?demo=1'; return; }
     if (t.hasAttribute('data-new-order')) { newOrder(); return; }
   });
   scrim.addEventListener('click', closeCart);
