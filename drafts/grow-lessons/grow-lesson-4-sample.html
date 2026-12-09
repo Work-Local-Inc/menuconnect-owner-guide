@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Link Your Google Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5FAF8;--card:#FFFFFF;--ink:#122530;--muted:#587179;--line:#DBE7E3;--accent:#0D9488;--accent-ink:#0B6B62;--accent-soft:#E1F3EF;--accent-line:#B5DED7;--brand-red:#E3342F;--amber:#A8600B;--amber-soft:#FBF1DF;--amber-line:#EBD5AC;--view:#54708A;--view-soft:#ECF1F6;--ok:#177A50;--ok-soft:#E2F3E9;--bad:#B4232A;--bad-soft:#FBE9EA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 'Ubuntu',system-ui,sans-serif}
+.review{background:var(--amber-soft);border-bottom:1px solid var(--amber-line);color:var(--amber);font-size:14px;padding:10px 16px;text-align:center}
+main{max-width:760px;margin:0 auto;padding:28px 16px 80px}
+.eyebrow{color:var(--accent-ink);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:32px;line-height:1.2;margin:4px 0 10px}
+h2{font-size:21px;margin:34px 0 8px}
+.lead{font-size:19px;color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.quick{border-left:5px solid var(--accent)}
+.quick dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.quick dt{font-weight:700;color:var(--accent-ink)}.quick dd{margin:0}
+.src{font-size:14px;color:var(--muted)}
+figure{margin:18px 0}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 10px}
+
+/* weak vs strong */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.compare{grid-template-columns:1fr}}
+.dish{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.dish.weak{border-color:#F0C9CB}.dish.strong{border-color:var(--accent-line)}
+.dish .tag.weak{background:var(--bad-soft);color:var(--bad)}.dish .tag.strong{background:var(--ok-soft);color:var(--ok)}
+.dish .row{display:flex;gap:12px;margin-top:10px}
+.dish .thumb{flex:0 0 64px;height:64px;border-radius:10px;background:linear-gradient(135deg,#F4C27A,#D9773B)}
+.dish .name{font-weight:700}.dish .price{float:right;font-weight:500}
+.dish .desc{font-size:15px;color:var(--muted);margin-top:2px}
+.dish .why{font-size:14px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+
+/* anatomy */
+.anatomy{font-size:19px;line-height:2.1}
+.anatomy span{padding:2px 4px;border-radius:6px;opacity:.25;transition:opacity .5s}
+.anatomy.on span{opacity:1}
+.p1{background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--accent)}
+.p2{background:var(--amber-soft);box-shadow:inset 0 -3px 0 var(--amber);transition-delay:.6s!important}
+.p3{background:var(--view-soft);box-shadow:inset 0 -3px 0 var(--view);transition-delay:1.2s!important}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.replay{font:inherit;font-size:13px;color:var(--accent-ink);background:none;border:1px solid var(--accent-line);border-radius:999px;padding:3px 12px;cursor:pointer;margin-top:10px}
+
+/* share bars */
+.bars{display:grid;gap:14px}
+.bar .lbl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}
+.bar .track{height:22px;background:var(--paper);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;width:0;transition:width 1.2s ease}
+.bar.top .fill{background:var(--accent)}.bar.bottom .fill{background:#C9D6D3}
+
+/* screenshot placeholder */
+.shot{border:2px dashed var(--accent-line);border-radius:14px;background:var(--accent-soft);padding:34px 20px;text-align:center;color:var(--accent-ink)}
+.shot b{display:block;font-size:16px;margin-bottom:4px}
+.shot small{color:var(--muted)}
+
+ul.tidy{padding-left:20px}ul.tidy li{margin:4px 0}
+.do,.dont{border-radius:12px;padding:12px 16px}
+.do{background:var(--ok-soft)}.dont{background:var(--bad-soft)}
+.do h3,.dont h3{margin:0 0 4px;font-size:16px}
+.do h3{color:var(--ok)}.dont h3{color:var(--bad)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+
+/* steps timeline */
+.steps{display:flex;gap:0;margin:8px 0}
+.steps div{flex:1;text-align:center;font-size:14px;position:relative;padding-top:34px}
+.steps div::before{content:attr(data-n);position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;line-height:26px;font-size:13px}
+.steps div:not(:last-child)::after{content:"";position:absolute;top:12px;left:calc(50% + 16px);right:calc(-50% + 16px);height:2px;background:var(--accent-line)}
+@media (prefers-reduced-motion:reduce){.anatomy span,.bar .fill{transition:none}}
+/* who manages it */
+.path{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.path.us{border-color:var(--accent-line)}.path.you{border-color:var(--amber-line)}
+.path .tag.us{background:var(--accent-soft);color:var(--accent-ink)}.path .tag.you{background:var(--amber-soft);color:var(--amber)}
+.path p{margin:8px 0 0;font-size:15px}
+
+/* mock search result */
+.seg{display:inline-flex;border:1px solid var(--accent-line);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.seg button{font:inherit;font-size:14px;border:0;background:none;padding:5px 14px;cursor:pointer;color:var(--accent-ink)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.gcard{max-width:380px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 6px 20px rgba(18,37,48,.06)}
+.gcard .sbar{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--muted);margin-bottom:14px}
+.gcard .nm{font-size:20px;font-weight:700}
+.gcard .meta{font-size:14px;color:var(--muted)}
+.gbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gbtns span,.gbtns button{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--paper);color:var(--ink)}
+.gbtns .order{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;cursor:pointer;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(13,148,136,.45)}50%{box-shadow:0 0 0 8px rgba(13,148,136,0)}}
+.sheet{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s ease,opacity .4s}
+.sheet.open{max-height:400px;opacity:1}
+.sheet .st{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.prov{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}
+.prov.mine{border-color:var(--accent);background:var(--accent-soft)}
+.prov small{color:var(--muted)}
+.prov .tag{background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+.prov .addr{word-break:break-all}
+@media (prefers-reduced-motion:reduce){.gbtns .order{animation:none}.sheet{transition:none}}
+</style>
+</head>
+<body>
+<div class="review">Sample for Tim's review: lesson 4 with pictures in place of a video. Not published. Dashed boxes are screenshots still to be taken.</div>
+<main>
+  <div class="eyebrow">Grow your sales · Lesson 4</div>
+  <h1>Link your Google profile</h1>
+  <p class="lead">Most people find a restaurant on Google Search or Maps. If the <b>Order online</b> button sends them to your MenuConnect site, they order from you directly, with no app in between.</p>
+
+  <h2>First: who looks after your Google listing?</h2>
+  <div class="two">
+    <div class="path us">
+      <span class="tag us">We do</span>
+      <p><b>We set the Order online link for you</b>, and set it again every night. You don't need to add it. Just check it's there (see <b>Check</b> below).</p>
+    </div>
+    <div class="path you">
+      <span class="tag you">You do</span>
+      <p><b>You add the link yourself</b>, once, with the steps below. It takes a few minutes.</p>
+    </div>
+  </div>
+  <p class="src">Not sure who manages it? That's the first thing to find out. Many owners find it was set up years ago by a family member or a former manager. Ask us through <b>Help</b> and we'll tell you if it's us.</p>
+  <!-- Brian's side, Dec 2: where we manage the profile we set the order link nightly; owners who manage their own add it themselves. Internal counts deliberately not shown. Check with Tim: "ask us through Help and we'll tell you if it's us" assumes support can look this up. -->
+
+  <div class="card quick">
+    <dl>
+      <dt>Where</dt><dd>Your <b>Google Business Profile</b>. Sign in with the Google account that manages your listing, search your restaurant's name on Google and choose <b>Edit profile</b>.</dd>
+      <dt>Do this</dt><dd>Open the <b>online ordering</b> links (Google may list them under Edit profile → More, or Online ordering). Add your MenuConnect address, for example <b>yourrestaurant.menuconnect.ca</b>, and mark it <b>Preferred by business</b>.</dd>
+      <dt>Check</dt><dd>Search your restaurant on Google Maps on your phone, tap <b>Order online</b>, and make sure your own site is shown first with "Preferred by business".</dd>
+    </dl>
+  </div>
+  <!-- Google's menu names vary by region and change often (draft: checked on the web 2026-12-01). Re-check before publishing and before filming. -->
+
+  <figure>
+    <div class="shot"><b>Screenshot to come: Google's online ordering links</b>Edit profile → online ordering, with the MenuConnect address and "Preferred by business" outlined<br><small>Needs a Google listing we can show (the Wok Bistro TEST restaurant, if it has one)</small></div>
+    <figcaption>Google changes this screen often. If you can't find it, ask us through Help and we'll walk you through it.</figcaption>
+  </figure>
+
+  <h2>What your customer sees</h2>
+  <figure class="card">
+    <div style="text-align:center">
+      <div class="seg" role="group" aria-label="Link status">
+        <button type="button" aria-pressed="false" data-s="off">Not linked</button>
+        <button type="button" aria-pressed="true" data-s="on">Linked</button>
+      </div>
+    </div>
+    <div class="gcard" id="gcard">
+      <div class="sbar">wok bistro near me</div>
+      <div class="nm">Wok Bistro</div>
+      <div class="meta">Restaurant · Open now</div>
+      <div class="gbtns"><span>Directions</span><span>Call</span><button class="order" type="button" id="orderbtn" aria-expanded="false">Order online</button></div>
+      <div class="sheet" id="sheet">
+        <div class="st">Order with</div>
+        <div id="provs"></div>
+      </div>
+    </div>
+    <button class="replay" type="button" onclick="openSheet(true)">Tap Order online</button>
+    <figcaption>A made-up example, drawn to show the idea. It is not Google's real screen, and Google's look changes often.</figcaption>
+  </figure>
+
+  <h2>Why it's worth it</h2>
+  <figure class="card">
+    <div class="bars" id="bars">
+      <div class="bar top"><div class="lbl"><span>Restaurants that turn the most visits into orders</span><b>about 45% linked</b></div><div class="track"><div class="fill" data-w="45"></div></div></div>
+      <div class="bar bottom"><div class="lbl"><span>Restaurants doing worst</span><b>about 9% linked</b></div><div class="track"><div class="fill" data-w="9"></div></div></div>
+      <div class="bar top"><div class="lbl"><span>Restaurants with the most returning customers</span><b>about 73% linked</b></div><div class="track"><div class="fill" data-w="73"></div></div></div>
+    </div>
+    <p class="src">MenuConnect audit, Nov 2026, 114 restaurants. It shows what the best restaurants do. It is not a promise of a result.</p>
+  </figure>
+
+  <div class="two">
+    <div class="do"><h3>Do</h3><ul class="tidy"><li>Mark your own site <b>Preferred by business</b></li><li>Keep your <b>hours</b> on Google the same as in MenuConnect (Lesson 5 of the setup guide), so customers aren't sent to a closed restaurant</li><li>Test it yourself on your phone</li></ul></div>
+    <div class="dont"><h3>Avoid</h3><ul class="tidy"><li>Switching off "Accept orders on your profile". That hides every ordering link, including yours.</li><li>Guessing who manages your listing. Find out first.</li></ul></div>
+  </div>
+
+  <h2>See if it worked</h2>
+  <p>After 4 weeks, open <b>Insights</b>: look at how many visits come <b>from your Google profile</b>, and at <b>visits that became orders</b>. Look at the trend, not one week.</p>
+  <figure>
+    <div class="shot"><b>Screenshot to come: Insights</b>Visits from your Google profile, and the "visits that became orders" number, outlined<br><small>Needs a sign-in to the test restaurant</small></div>
+  </figure>
+</main>
+<script>
+var state='on';
+var P={on:'<div class="prov mine"><div><div class="addr">yourrestaurant.menuconnect.ca</div><small>Your own site</small></div><span class="tag">Preferred by business</span></div><div class="prov"><div>A delivery app<br><small>An app in between</small></div></div>',
+off:'<div class="prov"><div>A delivery app<br><small>An app in between</small></div></div><div class="prov"><div>Another delivery app<br><small>Your site isn\'t listed</small></div></div>'};
+function render(){document.getElementById('provs').innerHTML=P[state];document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===state?'true':'false')})}
+function openSheet(force){var s=document.getElementById('sheet'),b=document.getElementById('orderbtn');var o=force?true:!s.classList.contains('open');
+  if(force){s.classList.remove('open');void s.offsetWidth}setTimeout(function(){s.classList.toggle('open',o);b.setAttribute('aria-expanded',o)},force?150:0)}
+document.getElementById('orderbtn').addEventListener('click',function(){openSheet(false)});
+document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){state=b.dataset.s;render();openSheet(true)})});
+render();
+function bars(){document.querySelectorAll('#bars .fill').forEach(function(f){f.style.width=f.dataset.w+'%'})}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(e.target.id==='gcard')openSheet(true);else bars();io.unobserve(e.target)}})},{threshold:.4});
+  io.observe(document.getElementById('bars'));io.observe(document.getElementById('gcard'));
+}else{bars();openSheet(true)}
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add Options and Add-ons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5FAF8;--card:#FFFFFF;--ink:#122530;--muted:#587179;--line:#DBE7E3;--accent:#0D9488;--accent-ink:#0B6B62;--accent-soft:#E1F3EF;--accent-line:#B5DED7;--brand-red:#E3342F;--amber:#A8600B;--amber-soft:#FBF1DF;--amber-line:#EBD5AC;--view:#54708A;--view-soft:#ECF1F6;--ok:#177A50;--ok-soft:#E2F3E9;--bad:#B4232A;--bad-soft:#FBE9EA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 'Ubuntu',system-ui,sans-serif}
+.review{background:var(--amber-soft);border-bottom:1px solid var(--amber-line);color:var(--amber);font-size:14px;padding:10px 16px;text-align:center}
+main{max-width:760px;margin:0 auto;padding:28px 16px 80px}
+.eyebrow{color:var(--accent-ink);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:32px;line-height:1.2;margin:4px 0 10px}
+h2{font-size:21px;margin:34px 0 8px}
+.lead{font-size:19px;color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.quick{border-left:5px solid var(--accent)}
+.quick dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.quick dt{font-weight:700;color:var(--accent-ink)}.quick dd{margin:0}
+.src{font-size:14px;color:var(--muted)}
+figure{margin:18px 0}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 10px}
+
+/* weak vs strong */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.compare{grid-template-columns:1fr}}
+.dish{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.dish.weak{border-color:#F0C9CB}.dish.strong{border-color:var(--accent-line)}
+.dish .tag.weak{background:var(--bad-soft);color:var(--bad)}.dish .tag.strong{background:var(--ok-soft);color:var(--ok)}
+.dish .row{display:flex;gap:12px;margin-top:10px}
+.dish .thumb{flex:0 0 64px;height:64px;border-radius:10px;background:linear-gradient(135deg,#F4C27A,#D9773B)}
+.dish .name{font-weight:700}.dish .price{float:right;font-weight:500}
+.dish .desc{font-size:15px;color:var(--muted);margin-top:2px}
+.dish .why{font-size:14px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+
+/* anatomy */
+.anatomy{font-size:19px;line-height:2.1}
+.anatomy span{padding:2px 4px;border-radius:6px;opacity:.25;transition:opacity .5s}
+.anatomy.on span{opacity:1}
+.p1{background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--accent)}
+.p2{background:var(--amber-soft);box-shadow:inset 0 -3px 0 var(--amber);transition-delay:.6s!important}
+.p3{background:var(--view-soft);box-shadow:inset 0 -3px 0 var(--view);transition-delay:1.2s!important}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.replay{font:inherit;font-size:13px;color:var(--accent-ink);background:none;border:1px solid var(--accent-line);border-radius:999px;padding:3px 12px;cursor:pointer;margin-top:10px}
+
+/* share bars */
+.bars{display:grid;gap:14px}
+.bar .lbl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}
+.bar .track{height:22px;background:var(--paper);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;width:0;transition:width 1.2s ease}
+.bar.top .fill{background:var(--accent)}.bar.bottom .fill{background:#C9D6D3}
+
+/* screenshot placeholder */
+.shot{border:2px dashed var(--accent-line);border-radius:14px;background:var(--accent-soft);padding:34px 20px;text-align:center;color:var(--accent-ink)}
+.shot b{display:block;font-size:16px;margin-bottom:4px}
+.shot small{color:var(--muted)}
+
+ul.tidy{padding-left:20px}ul.tidy li{margin:4px 0}
+.do,.dont{border-radius:12px;padding:12px 16px}
+.do{background:var(--ok-soft)}.dont{background:var(--bad-soft)}
+.do h3,.dont h3{margin:0 0 4px;font-size:16px}
+.do h3{color:var(--ok)}.dont h3{color:var(--bad)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+
+/* steps timeline */
+.steps{display:flex;gap:0;margin:8px 0}
+.steps div{flex:1;text-align:center;font-size:14px;position:relative;padding-top:34px}
+.steps div::before{content:attr(data-n);position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;line-height:26px;font-size:13px}
+.steps div:not(:last-child)::after{content:"";position:absolute;top:12px;left:calc(50% + 16px);right:calc(-50% + 16px);height:2px;background:var(--accent-line)}
+@media (prefers-reduced-motion:reduce){.anatomy span,.bar .fill{transition:none}}
+/* two kinds */
+.kind{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.kind.req{border-color:var(--accent-line)}.kind.opt{border-color:var(--amber-line)}
+.kind .tag.req{background:var(--accent-soft);color:var(--accent-ink)}.kind .tag.opt{background:var(--amber-soft);color:var(--amber)}
+.kind p{margin:8px 0 0;font-size:15px}
+.kind .eg{font-size:14px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+
+/* customer dish mock */
+.mock{max-width:380px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 6px 20px rgba(18,37,48,.06)}
+.mock .head{display:flex;gap:12px;align-items:center}
+.mock .thumb{flex:0 0 56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#F4C27A,#D9773B)}
+.mock .name{font-weight:700}.mock .base{font-size:14px;color:var(--muted)}
+.grp{margin-top:14px}
+.grp .gh{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;margin-bottom:6px}
+.grp .tag.req{background:var(--accent-soft);color:var(--accent-ink)}.grp .tag.opt{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.opt-btn{display:flex;justify-content:space-between;width:100%;font:inherit;font-size:15px;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin:5px 0;cursor:pointer;color:var(--ink);transition:border-color .2s,background .2s}
+.opt-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt-btn .x{color:var(--muted)}
+.add{display:block;width:100%;margin-top:14px;font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 16px;background:var(--accent);color:#fff;transition:background .2s}
+.add[disabled]{background:#C9D6D3;color:#fff}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin-top:6px;min-height:1.4em}
+@media (prefers-reduced-motion:reduce){.opt-btn,.add{transition:none}}
+</style>
+</head>
+<body>
+<div class="review">Sample for Tim's review: lesson 2 with pictures in place of a video. Not published. Dashed boxes are screenshots still to be taken.</div>
+<main>
+  <div class="eyebrow">Grow your sales · Lesson 2</div>
+  <h1>Add options and add-ons</h1>
+  <p class="lead">When people can choose their protein, a size or an extra, more of them find something that fits and finish the order.</p>
+
+  <div class="card quick">
+    <dl>
+      <dt>Where</dt><dd>Menu → open the dish → <b>Modifiers</b> → <b>+ Build a group</b></dd>
+      <dt>Do this</dt><dd>Name the group (for example "Choose your protein"). Add each option, with its extra price if it costs more. Tick <b>Required</b> if every customer must pick one.</dd>
+      <dt>Check</dt><dd>Look at <b>What the customer sees</b>, click <b>Save group</b>, then check your customer menu.</dd>
+    </dl>
+  </div>
+
+  <figure>
+    <div class="shot"><b>Screenshot to come: building a choice group</b>The Modifiers tab with <b>+ Build a group</b> and the <b>Required</b> tick box outlined, on the Wok Bistro TEST restaurant<br><small>Needs a sign-in to the test restaurant</small></div>
+    <figcaption>Open any dish, go to Modifiers and build a group.</figcaption>
+  </figure>
+
+  <h2>One dish or two?</h2>
+  <figure>
+    <div class="compare">
+      <div class="dish weak">
+        <span class="tag weak">Harder</span>
+        <div class="row"><div class="thumb"></div><div><div class="name">Chicken Pad Thai <span class="price">$15.99</span></div><div class="desc">Rice noodles with chicken.</div></div></div>
+        <div class="row"><div class="thumb"></div><div><div class="name">Beef Pad Thai <span class="price">$15.99</span></div><div class="desc">Rice noodles with beef.</div></div></div>
+        <div class="why">Two dishes at the same price. Customers who want shrimp still have to phone you.</div>
+      </div>
+      <div class="dish strong">
+        <span class="tag strong">Easier</span>
+        <div class="row"><div class="thumb"></div><div><div class="name">Pad Thai <span class="price">$15.99</span></div><div class="desc">Choose your protein: Chicken, Beef, Shrimp (+$2)</div></div></div>
+        <div class="why">One dish, one required choice. The kitchen gets its answer, and the menu is shorter to scroll.</div>
+      </div>
+    </div>
+    <figcaption>The same dish, two ways. A made-up example.</figcaption>
+  </figure>
+
+  <h2>Two kinds of choices</h2>
+  <div class="two">
+    <div class="kind req">
+      <span class="tag req">Required</span>
+      <p><b>Answers a question the kitchen needs answered.</b> Size, protein, spice level, sauce. Customers who don't need to phone you to ask "what does it come with?" order faster.</p>
+      <div class="eg">"Choose your protein", "Choose a size"</div>
+    </div>
+    <div class="kind opt">
+      <span class="tag opt">Optional</span>
+      <p><b>Lets people make it theirs.</b> Extra cheese, a side, a drink, an extra dip. Price each one. A free add-on should be a real "free", not a mistake.</p>
+      <div class="eg">"Add extras", "Add a side"</div>
+    </div>
+  </div>
+
+  <h2>What the customer sees</h2>
+  <p>Try it. Pick a protein, then an extra.</p>
+  <figure class="card">
+    <div class="mock" id="mock">
+      <div class="head"><div class="thumb"></div><div><div class="name">Pad Thai</div><div class="base">from $15.99</div></div></div>
+      <div class="grp" data-g="p">
+        <div class="gh">Choose your protein <span class="tag req">Required</span></div>
+        <button class="opt-btn" type="button" aria-pressed="false" data-p="0">Chicken <span class="x"></span></button>
+        <button class="opt-btn" type="button" aria-pressed="false" data-p="0">Beef <span class="x"></span></button>
+        <button class="opt-btn" type="button" aria-pressed="false" data-p="2">Shrimp <span class="x">+$2.00</span></button>
+      </div>
+      <div class="grp" data-g="e">
+        <div class="gh">Add extras <span class="tag opt">Optional</span></div>
+        <button class="opt-btn" type="button" aria-pressed="false" data-p="1">Extra peanuts <span class="x">+$1.00</span></button>
+        <button class="opt-btn" type="button" aria-pressed="false" data-p="3">Spring roll <span class="x">+$3.00</span></button>
+      </div>
+      <button class="add" id="addbtn" type="button" disabled>Add to order · $15.99</button>
+      <div class="hint" id="hint" aria-live="polite">Choose a protein first</div>
+    </div>
+    <button class="replay" type="button" onclick="resetMock()">Start again</button>
+    <figcaption>A made-up example. The required group must be answered before the customer can add the dish; extras are up to them.</figcaption>
+  </figure>
+
+  <h2>Why it's worth the time</h2>
+  <figure class="card">
+    <div class="bars" id="bars">
+      <div class="bar top"><div class="lbl"><span>Restaurants that turn the most visits into orders</span><b>about 6 in 10 dishes have choices</b></div><div class="track"><div class="fill" data-w="60"></div></div></div>
+      <div class="bar bottom"><div class="lbl"><span>Restaurants doing worst</span><b>about 4 in 10</b></div><div class="track"><div class="fill" data-w="40"></div></div></div>
+      <div class="bar top"><div class="lbl"><span>Restaurants with the most returning customers</span><b>about 2 in 3</b></div><div class="track"><div class="fill" data-w="67"></div></div></div>
+    </div>
+    <p class="src">MenuConnect audit, Nov 2026, 114 restaurants. It shows what the best restaurants do. It is not a promise of a result.</p>
+  </figure>
+  <!-- Team note (draft): do NOT claim bigger orders / bigger baskets. On average order value the pattern reverses. Claim only "more visits become orders" and "more return". -->
+
+  <h2>Start here</h2>
+  <div class="steps">
+    <div data-n="1">Your best sellers<br><small>(Insights shows them)</small></div>
+    <div data-n="2">Dishes people phone about<br><small>("with shrimp?", "is it spicy?")</small></div>
+    <div data-n="3">Dishes in sizes<br><small>(one dish: Small / Medium / Large)</small></div>
+  </div>
+  <p class="src">One dish with sizes is easier to read than three separate dishes.</p>
+
+  <div class="two">
+    <div class="do"><h3>Do</h3><ul class="tidy"><li>Required only for what the kitchen needs</li><li>A price on every add-on that costs more</li><li>A few short groups customers can scan</li></ul></div>
+    <div class="dont"><h3>Avoid</h3><ul class="tidy"><li>One long "toppings" list. Split it into a few groups.</li><li>Making a choice Required when most people don't care. It's one more step before checkout.</li><li>Options the kitchen can't make, or prices that don't match your own menu</li></ul></div>
+  </div>
+  <p class="src">Deals: you can edit the choices inside an existing deal (Lesson 9), but a brand-new deal still goes through Owner help.</p>
+
+  <h2>See if it worked</h2>
+  <p>Write down today's date. After 4 weeks, open <b>Insights</b> and compare <b>visits that became orders</b> with the 4 weeks before. Look at the trend, not one week.</p>
+  <figure>
+    <div class="shot"><b>Screenshot to come: Insights</b>The "visits that became orders" number outlined<br><small>Needs a sign-in to the test restaurant</small></div>
+  </figure>
+</main>
+<script>
+var base=15.99;
+function total(){var t=base,p=false;document.querySelectorAll('#mock .opt-btn[aria-pressed="true"]').forEach(function(b){t+=+b.dataset.p;if(b.parentNode.dataset.g==='p')p=true});
+  var a=document.getElementById('addbtn');a.textContent='Add to order · $'+t.toFixed(2);a.disabled=!p;
+  document.getElementById('hint').textContent=p?'Ready to add':'Choose a protein first'}
+document.querySelectorAll('#mock .opt-btn').forEach(function(b){b.addEventListener('click',function(){
+  var g=b.parentNode;if(g.dataset.g==='p'){g.querySelectorAll('.opt-btn').forEach(function(o){o.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')}
+  else{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')}total()})});
+function resetMock(){document.querySelectorAll('#mock .opt-btn').forEach(function(o){o.setAttribute('aria-pressed','false')});total()}
+function bars(){document.querySelectorAll('#bars .fill').forEach(function(f){f.style.width=f.dataset.w+'%'})}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){bars();io.unobserve(e.target)}})},{threshold:.4});
+  io.observe(document.getElementById('bars'));
+}else{bars()}
+</script>
+</body>
+</html>

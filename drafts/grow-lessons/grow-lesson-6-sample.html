@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep Delivery Fees Low</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5FAF8;--card:#FFFFFF;--ink:#122530;--muted:#587179;--line:#DBE7E3;--accent:#0D9488;--accent-ink:#0B6B62;--accent-soft:#E1F3EF;--accent-line:#B5DED7;--brand-red:#E3342F;--amber:#A8600B;--amber-soft:#FBF1DF;--amber-line:#EBD5AC;--view:#54708A;--view-soft:#ECF1F6;--ok:#177A50;--ok-soft:#E2F3E9;--bad:#B4232A;--bad-soft:#FBE9EA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 'Ubuntu',system-ui,sans-serif}
+.review{background:var(--amber-soft);border-bottom:1px solid var(--amber-line);color:var(--amber);font-size:14px;padding:10px 16px;text-align:center}
+main{max-width:760px;margin:0 auto;padding:28px 16px 80px}
+.eyebrow{color:var(--accent-ink);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:32px;line-height:1.2;margin:4px 0 10px}
+h2{font-size:21px;margin:34px 0 8px}
+.lead{font-size:19px;color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.quick{border-left:5px solid var(--accent)}
+.quick dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.quick dt{font-weight:700;color:var(--accent-ink)}.quick dd{margin:0}
+.src{font-size:14px;color:var(--muted)}
+figure{margin:18px 0}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 10px}
+
+/* weak vs strong */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.compare{grid-template-columns:1fr}}
+.dish{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.dish.weak{border-color:#F0C9CB}.dish.strong{border-color:var(--accent-line)}
+.dish .tag.weak{background:var(--bad-soft);color:var(--bad)}.dish .tag.strong{background:var(--ok-soft);color:var(--ok)}
+.dish .row{display:flex;gap:12px;margin-top:10px}
+.dish .thumb{flex:0 0 64px;height:64px;border-radius:10px;background:linear-gradient(135deg,#F4C27A,#D9773B)}
+.dish .name{font-weight:700}.dish .price{float:right;font-weight:500}
+.dish .desc{font-size:15px;color:var(--muted);margin-top:2px}
+.dish .why{font-size:14px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+
+/* anatomy */
+.anatomy{font-size:19px;line-height:2.1}
+.anatomy span{padding:2px 4px;border-radius:6px;opacity:.25;transition:opacity .5s}
+.anatomy.on span{opacity:1}
+.p1{background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--accent)}
+.p2{background:var(--amber-soft);box-shadow:inset 0 -3px 0 var(--amber);transition-delay:.6s!important}
+.p3{background:var(--view-soft);box-shadow:inset 0 -3px 0 var(--view);transition-delay:1.2s!important}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.replay{font:inherit;font-size:13px;color:var(--accent-ink);background:none;border:1px solid var(--accent-line);border-radius:999px;padding:3px 12px;cursor:pointer;margin-top:10px}
+
+/* share bars */
+.bars{display:grid;gap:14px}
+.bar .lbl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}
+.bar .track{height:22px;background:var(--paper);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;width:0;transition:width 1.2s ease}
+.bar.top .fill{background:var(--accent)}.bar.bottom .fill{background:#C9D6D3}
+
+/* screenshot placeholder */
+.shot{border:2px dashed var(--accent-line);border-radius:14px;background:var(--accent-soft);padding:34px 20px;text-align:center;color:var(--accent-ink)}
+.shot b{display:block;font-size:16px;margin-bottom:4px}
+.shot small{color:var(--muted)}
+
+ul.tidy{padding-left:20px}ul.tidy li{margin:4px 0}
+.do,.dont{border-radius:12px;padding:12px 16px}
+.do{background:var(--ok-soft)}.dont{background:var(--bad-soft)}
+.do h3,.dont h3{margin:0 0 4px;font-size:16px}
+.do h3{color:var(--ok)}.dont h3{color:var(--bad)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+
+/* steps timeline */
+.steps{display:flex;gap:0;margin:8px 0}
+.steps div{flex:1;text-align:center;font-size:14px;position:relative;padding-top:34px}
+.steps div::before{content:attr(data-n);position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;line-height:26px;font-size:13px}
+.steps div:not(:last-child)::after{content:"";position:absolute;top:12px;left:calc(50% + 16px);right:calc(-50% + 16px);height:2px;background:var(--accent-line)}
+@media (prefers-reduced-motion:reduce){.anatomy span,.bar .fill{transition:none}}
+/* fee calculator mock */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:620px){.calc{grid-template-columns:1fr}}
+.ctl{margin-bottom:14px}
+.ctl .cl{font-weight:700;font-size:15px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+.chips button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.rv{float:right;font-weight:500}
+.receipt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 6px 20px rgba(18,37,48,.06)}
+.receipt .rt{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.line{display:flex;justify-content:space-between;font-size:15px;padding:4px 0}
+.line.fee b{transition:color .3s}
+.line.fee.hi b{color:var(--bad)}.line.fee.lo b{color:var(--ok)}
+.line.tot{border-top:1px dashed var(--line);margin-top:6px;padding-top:8px;font-weight:700;font-size:17px}
+.flag{margin-top:10px;border-radius:10px;padding:8px 12px;font-size:14px}
+.flag.ok{background:var(--ok-soft);color:var(--ok)}.flag.warn{background:var(--amber-soft);color:var(--amber)}
+.flag.bad{background:var(--bad-soft);color:var(--bad)}
+
+/* zones */
+.zones{position:relative;width:min(300px,100%);aspect-ratio:1;margin:0 auto}
+.zones div{position:absolute;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;display:flex;justify-content:center;font-size:14px;font-weight:700;transition:opacity .5s,transform .5s}
+.zones.on div{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.z3{width:100%;height:100%;background:var(--view-soft);border:1.5px solid var(--view);color:var(--view);padding-top:6%;transition-delay:1s!important}
+.z2{width:68%;height:68%;background:var(--amber-soft);border:1.5px solid var(--amber);color:var(--amber);padding-top:6%;transition-delay:.5s!important}
+.z1{width:36%;height:36%;background:var(--accent-soft);border:1.5px solid var(--accent);color:var(--accent-ink);align-items:center;text-align:center;line-height:1.2}
+.zlegend{font-size:14px;text-align:center;margin-top:10px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.zones div,.line.fee b{transition:none}}
+</style>
+</head>
+<body>
+<div class="review">Sample for Tim's review: lesson 6 with pictures in place of a video. Not published. Dashed boxes are screenshots still to be taken.</div>
+<main>
+  <div class="eyebrow">Grow your sales · Lesson 6</div>
+  <h1>Keep delivery fees low, skip the service fee</h1>
+  <p class="lead">Customers see the fees right before they pay. A high delivery fee, or an extra service fee on top, is one of the most common reasons people leave at checkout.</p>
+
+  <div class="card quick">
+    <dl>
+      <dt>Where</dt><dd>Your dashboard → the <b>Delivery</b> page: your zones, delivery fees and minimum order</dd>
+      <dt>Do this</dt><dd>Set the delivery fee for each zone (for example about $1.99 in your closest zone) and your minimum order, and save. To remove a service fee, ask us through <b>Help</b> → <b>Send a request</b>.</dd>
+      <dt>Check</dt><dd>Start a delivery order on your own site and look at the fees at checkout.</dd>
+    </dl>
+  </div>
+  <!-- Brian's side, Dec 2: owners set their own delivery fee and minimum order on the Delivery page. The draft called it "Delivery & fees" and routed changes through Help; check the exact page name and its Save button before filming. Removing a service fee: still via Help (not confirmed as an owner setting). -->
+
+  <figure>
+    <div class="shot"><b>Screenshot to come: the Delivery page</b>The fee for each zone and the minimum order outlined, on the Wok Bistro TEST restaurant<br><small>Needs a sign-in to the test restaurant</small></div>
+    <figcaption>Each zone has its own fee. Your closest zone matters most.</figcaption>
+  </figure>
+
+  <h2>What your customer sees at checkout</h2>
+  <p>Try it. Change the fee, the service fee and the minimum order.</p>
+  <figure class="card">
+    <div class="calc">
+      <div>
+        <div class="ctl"><div class="cl">Food in the cart <span class="rv" id="subv">$18.00</span></div><input type="range" id="sub" min="6" max="40" step="1" value="18" aria-label="Food in the cart"></div>
+        <div class="ctl"><div class="cl">Delivery fee, closest zone</div><div class="chips" data-k="fee"><button type="button" data-v="1.99" aria-pressed="true">$1.99</button><button type="button" data-v="3.00" aria-pressed="false">$3.00</button><button type="button" data-v="4.50" aria-pressed="false">$4.50</button></div></div>
+        <div class="ctl"><div class="cl">Service fee</div><div class="chips" data-k="svc"><button type="button" data-v="0" aria-pressed="true">None</button><button type="button" data-v="1" aria-pressed="false">$1.00</button></div></div>
+        <div class="ctl"><div class="cl">Minimum order</div><div class="chips" data-k="min"><button type="button" data-v="10" aria-pressed="false">$10</button><button type="button" data-v="15" aria-pressed="true">$15</button><button type="button" data-v="26" aria-pressed="false">$26</button></div></div>
+      </div>
+      <div class="receipt" aria-live="polite">
+        <div class="rt">Checkout</div>
+        <div class="line"><span>Food</span><b id="r-sub"></b></div>
+        <div class="line fee" id="l-fee"><span>Delivery fee</span><b id="r-fee"></b></div>
+        <div class="line fee" id="l-svc"><span>Service fee</span><b id="r-svc"></b></div>
+        <div class="line tot"><span>Total</span><span id="r-tot"></span></div>
+        <div class="flag" id="flag"></div>
+      </div>
+    </div>
+    <figcaption>A made-up example. Prices and the cart are invented; taxes and tips are left out.</figcaption>
+  </figure>
+  <!-- Mock only: how the real checkout behaves below the minimum order is not in the draft; the message is kept generic. -->
+
+  <h2>What the best restaurants charge</h2>
+  <figure class="card">
+    <div class="bars" id="bars">
+      <div class="bar top"><div class="lbl"><span>Delivery fee, closest zone: restaurants that turn the most visits into orders</span><b>about $1.99</b></div><div class="track"><div class="fill" data-w="66"></div></div></div>
+      <div class="bar bottom"><div class="lbl"><span>Restaurants doing worst</span><b>about $3</b></div><div class="track"><div class="fill" data-w="100"></div></div></div>
+    </div>
+    <div class="bars" id="bars2" style="margin-top:22px">
+      <div class="bar top"><div class="lbl"><span>Add a service fee: the best restaurants</span><b>none of them</b></div><div class="track"><div class="fill" data-w="0"></div></div></div>
+      <div class="bar bottom"><div class="lbl"><span>Restaurants doing worst</span><b>about 1 in 11</b></div><div class="track"><div class="fill" data-w="9"></div></div></div>
+    </div>
+    <p class="src">MenuConnect audit, Nov 2026, 114 restaurants. It shows what the best restaurants do. It is not a promise of a result.</p>
+  </figure>
+
+  <h2>Low nearby, higher farther out</h2>
+  <figure class="card">
+    <div class="zones" id="zones">
+      <div class="z3">Farthest zone: can cost more</div>
+      <div class="z2">Middle zone</div>
+      <div class="z1">Closest zone<br>keep it low</div>
+    </div>
+    <div class="zlegend">Your closest zone is where most orders come from.</div>
+    <button class="replay" type="button" onclick="play()">Show again</button>
+    <figcaption>A made-up example of three zones around a restaurant.</figcaption>
+  </figure>
+
+  <h2>How to think about it</h2>
+  <div class="steps">
+    <div data-n="1">Low fee in your closest zone</div>
+    <div data-n="2">A minimum order, not a high fee</div>
+    <div data-n="3">One fee, not two</div>
+  </div>
+  <div class="card">
+    <ul class="tidy">
+      <li><b>Your closest zone matters most.</b> That's where most orders come from. Keep it low; farther zones can cost more.</li>
+      <li><b>Use the minimum order instead.</b> Restaurants with the biggest orders keep the fee normal but set a higher minimum order (about $26, against about $10 for those with the smallest orders). A minimum protects you on small orders without scaring people off at checkout.</li>
+      <li><b>One fee, not two.</b> If you need more per order, a slightly higher menu price is easier for customers to accept than a separate service fee.</li>
+      <li><b>It's your decision.</b> Fees are your money. Try it for 4 weeks and compare.</li>
+    </ul>
+    <p class="src">Minimum order numbers: same MenuConnect audit, Nov 2026, 114 restaurants. Not a promise of a result.</p>
+  </div>
+
+  <div class="two">
+    <div class="do"><h3>Do</h3><ul class="tidy"><li>A low fee in your closest zone</li><li>Higher fees only for farther zones</li><li>A minimum order to protect small orders</li></ul></div>
+    <div class="dont"><h3>Avoid</h3><ul class="tidy"><li>A service fee on top of the delivery fee</li><li>The same high fee in every zone</li></ul></div>
+  </div>
+
+  <h2>See if it worked</h2>
+  <p>After 4 weeks, open <b>Insights</b> and compare <b>visits that became orders</b> and the number of delivery orders with the 4 weeks before. Look at the trend, not one week.</p>
+  <figure>
+    <div class="shot"><b>Screenshot to come: Insights</b>The "visits that became orders" number and delivery orders outlined<br><small>Needs a sign-in to the test restaurant</small></div>
+  </figure>
+</main>
+<script>
+var st={fee:1.99,svc:0,min:15};
+function m(v){return '$'+v.toFixed(2)}
+function calc(){
+  var sub=+document.getElementById('sub').value;
+  document.getElementById('subv').textContent=m(sub);
+  document.getElementById('r-sub').textContent=m(sub);
+  document.getElementById('r-fee').textContent=m(st.fee);
+  document.getElementById('r-svc').textContent=st.svc?m(st.svc):'None';
+  document.getElementById('l-fee').className='line fee '+(st.fee<=1.99?'lo':st.fee>=3?'hi':'');
+  document.getElementById('l-svc').className='line fee '+(st.svc?'hi':'lo');
+  document.getElementById('r-tot').textContent=m(sub+st.fee+st.svc);
+  var f=document.getElementById('flag');
+  if(sub<st.min){f.className='flag warn';f.textContent='Below the '+m(st.min)+' minimum order: the customer adds more food before they can order delivery.'}
+  else if(st.svc||st.fee>=3){f.className='flag bad';f.textContent='Fees on top of the food: '+m(st.fee+st.svc)+'. This is where customers think twice.'}
+  else{f.className='flag ok';f.textContent='Low fee nearby, no service fee: what the best restaurants do.'}
+}
+document.getElementById('sub').addEventListener('input',calc);
+document.querySelectorAll('.chips').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+  g.querySelectorAll('button').forEach(function(o){o.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');st[g.dataset.k]=+b.dataset.v;calc()})})});
+calc();
+function play(){var a=document.getElementById('zones');a.classList.remove('on');void a.offsetWidth;setTimeout(function(){a.classList.add('on')},150)}
+function bars(id){document.querySelectorAll('#'+id+' .fill').forEach(function(f){f.style.width=f.dataset.w+'%'})}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(e.target.id==='zones')play();else bars(e.target.id);io.unobserve(e.target)}})},{threshold:.4});
+  ['zones','bars','bars2'].forEach(function(id){io.observe(document.getElementById(id))});
+}else{play();bars('bars');bars('bars2')}
+</script>
+</body>
+</html>

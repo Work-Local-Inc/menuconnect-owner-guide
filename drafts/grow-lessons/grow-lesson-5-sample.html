@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offer Pay at Pickup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5FAF8;--card:#FFFFFF;--ink:#122530;--muted:#587179;--line:#DBE7E3;--accent:#0D9488;--accent-ink:#0B6B62;--accent-soft:#E1F3EF;--accent-line:#B5DED7;--brand-red:#E3342F;--amber:#A8600B;--amber-soft:#FBF1DF;--amber-line:#EBD5AC;--view:#54708A;--view-soft:#ECF1F6;--ok:#177A50;--ok-soft:#E2F3E9;--bad:#B4232A;--bad-soft:#FBE9EA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 'Ubuntu',system-ui,sans-serif}
+.review{background:var(--amber-soft);border-bottom:1px solid var(--amber-line);color:var(--amber);font-size:14px;padding:10px 16px;text-align:center}
+main{max-width:760px;margin:0 auto;padding:28px 16px 80px}
+.eyebrow{color:var(--accent-ink);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:32px;line-height:1.2;margin:4px 0 10px}
+h2{font-size:21px;margin:34px 0 8px}
+.lead{font-size:19px;color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.quick{border-left:5px solid var(--accent)}
+.quick dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.quick dt{font-weight:700;color:var(--accent-ink)}.quick dd{margin:0}
+.src{font-size:14px;color:var(--muted)}
+figure{margin:18px 0}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 10px}
+
+/* weak vs strong */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.compare{grid-template-columns:1fr}}
+.dish{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.dish.weak{border-color:#F0C9CB}.dish.strong{border-color:var(--accent-line)}
+.dish .tag.weak{background:var(--bad-soft);color:var(--bad)}.dish .tag.strong{background:var(--ok-soft);color:var(--ok)}
+.dish .row{display:flex;gap:12px;margin-top:10px}
+.dish .thumb{flex:0 0 64px;height:64px;border-radius:10px;background:linear-gradient(135deg,#F4C27A,#D9773B)}
+.dish .name{font-weight:700}.dish .price{float:right;font-weight:500}
+.dish .desc{font-size:15px;color:var(--muted);margin-top:2px}
+.dish .why{font-size:14px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+
+/* anatomy */
+.anatomy{font-size:19px;line-height:2.1}
+.anatomy span{padding:2px 4px;border-radius:6px;opacity:.25;transition:opacity .5s}
+.anatomy.on span{opacity:1}
+.p1{background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--accent)}
+.p2{background:var(--amber-soft);box-shadow:inset 0 -3px 0 var(--amber);transition-delay:.6s!important}
+.p3{background:var(--view-soft);box-shadow:inset 0 -3px 0 var(--view);transition-delay:1.2s!important}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.replay{font:inherit;font-size:13px;color:var(--accent-ink);background:none;border:1px solid var(--accent-line);border-radius:999px;padding:3px 12px;cursor:pointer;margin-top:10px}
+
+/* share bars */
+.bars{display:grid;gap:14px}
+.bar .lbl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}
+.bar .track{height:22px;background:var(--paper);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;width:0;transition:width 1.2s ease}
+.bar.top .fill{background:var(--accent)}.bar.bottom .fill{background:#C9D6D3}
+
+/* screenshot placeholder */
+.shot{border:2px dashed var(--accent-line);border-radius:14px;background:var(--accent-soft);padding:34px 20px;text-align:center;color:var(--accent-ink)}
+.shot b{display:block;font-size:16px;margin-bottom:4px}
+.shot small{color:var(--muted)}
+
+ul.tidy{padding-left:20px}ul.tidy li{margin:4px 0}
+.do,.dont{border-radius:12px;padding:12px 16px}
+.do{background:var(--ok-soft)}.dont{background:var(--bad-soft)}
+.do h3,.dont h3{margin:0 0 4px;font-size:16px}
+.do h3{color:var(--ok)}.dont h3{color:var(--bad)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+
+/* steps timeline */
+.steps{display:flex;gap:0;margin:8px 0}
+.steps div{flex:1;text-align:center;font-size:14px;position:relative;padding-top:34px}
+.steps div::before{content:attr(data-n);position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;line-height:26px;font-size:13px}
+.steps div:not(:last-child)::after{content:"";position:absolute;top:12px;left:calc(50% + 16px);right:calc(-50% + 16px);height:2px;background:var(--accent-line)}
+@media (prefers-reduced-motion:reduce){.anatomy span,.bar .fill{transition:none}}
+/* two-path choice */
+.seg{display:inline-flex;border:1px solid var(--accent-line);border-radius:999px;overflow:hidden;margin-bottom:16px}
+.seg button{font:inherit;font-size:14px;border:0;background:none;padding:5px 14px;cursor:pointer;color:var(--accent-ink)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.fork{display:grid;gap:12px}
+.start{justify-self:center;background:var(--view-soft);border:1.5px solid var(--view);border-radius:12px;padding:8px 16px;font-weight:700;color:var(--view);text-align:center}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcol{display:grid;gap:8px;align-content:start}
+.node{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;text-align:center;background:var(--paper)}
+.node small{display:block;color:var(--muted);font-size:13px}
+.arrow{text-align:center;color:var(--muted);font-size:18px;line-height:1}
+.end{transition:background .4s,border-color .4s,color .4s}
+.end.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.end.lost{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}
+.checkout{margin-top:16px;max-width:360px;margin-left:auto;margin-right:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.checkout .ct{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.payopt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:15px;transition:opacity .4s}
+.payopt i{width:16px;height:16px;border-radius:50%;border:2px solid var(--muted);flex:0 0 16px}
+.payopt.new{border-color:var(--accent);background:var(--accent-soft)}
+.payopt.hide{display:none}
+@media (max-width:420px){.paths{grid-template-columns:1fr}}
+
+/* before you turn it on */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:620px){.three{grid-template-columns:1fr}}
+.three .card{margin:0}
+.three h3{margin:0 0 4px;font-size:16px;color:var(--accent-ink)}
+.three p{margin:0;font-size:15px}
+@media (prefers-reduced-motion:reduce){.end,.payopt{transition:none}}
+</style>
+</head>
+<body>
+<div class="review">Sample for Tim's review: lesson 5 with pictures in place of a video. Not published. Dashed boxes are screenshots still to be taken.</div>
+<main>
+  <div class="eyebrow">Grow your sales · Lesson 5</div>
+  <h1>Offer pay at pickup or at the door</h1>
+  <p class="lead">Some customers don't want to type a card number on their phone, or would rather pay cash. If paying online is the only way, some of them leave before ordering.</p>
+
+  <div class="card quick">
+    <dl>
+      <dt>Where</dt><dd><b>Help</b> → <b>Send a request</b></dd>
+      <dt>Do this</dt><dd>Ask us to turn on <b>Pay at restaurant</b> for pickup, and for delivery if your drivers take payment at the door. Say which ways you accept: cash, debit, credit.</dd>
+      <dt>Check</dt><dd>On your own site, start an order and make sure <b>Pay at restaurant</b> shows at checkout.</dd>
+    </dl>
+  </div>
+  <p class="src">There's no switch for this in your dashboard. We turn it on for you when you ask through Help.</p>
+  <!-- Brian's side, Dec 2: Pay at restaurant is turned on only through Help; there is no owner switch. Internal count deliberately not shown. -->
+
+  <figure>
+    <div class="shot"><b>Screenshot to come: Help → Send a request</b>The request form with "Please turn on Pay at restaurant for pickup" typed in, on the Wok Bistro TEST restaurant<br><small>Needs a sign-in to the test restaurant</small></div>
+    <figcaption>One request is enough. Say pickup, delivery or both, and which ways you accept.</figcaption>
+  </figure>
+
+  <h2>Two customers at checkout</h2>
+  <figure class="card">
+    <div style="text-align:center">
+      <div class="seg" role="group" aria-label="Payment options">
+        <button type="button" aria-pressed="true" data-s="off">Card online only</button>
+        <button type="button" aria-pressed="false" data-s="on">With Pay at restaurant</button>
+      </div>
+    </div>
+    <div class="fork">
+      <div class="start">Customers reach checkout</div>
+      <div class="paths">
+        <div class="pcol">
+          <div class="arrow">↓</div>
+          <div class="node">Happy to pay by card<small>types the card number</small></div>
+          <div class="arrow">↓</div>
+          <div class="node end ok">Order placed</div>
+        </div>
+        <div class="pcol">
+          <div class="arrow">↓</div>
+          <div class="node">Would rather pay cash, or at the counter<small>doesn't want to type a card on a phone</small></div>
+          <div class="arrow">↓</div>
+          <div class="node end lost" id="end2" aria-live="polite">Leaves without ordering</div>
+        </div>
+      </div>
+    </div>
+    <div class="checkout">
+      <div class="ct">Checkout: how do you want to pay?</div>
+      <div class="payopt"><i></i>Pay online by card</div>
+      <div class="payopt new hide" id="payrest"><i></i>Pay at restaurant</div>
+    </div>
+    <figcaption>A made-up example. Switch between the two to see both paths.</figcaption>
+  </figure>
+
+  <h2>Why it's worth it</h2>
+  <figure class="card">
+    <div class="bars" id="bars">
+      <div class="bar top"><div class="lbl"><span>Restaurants that turn the most visits into orders</span><b>almost all (91 to 100%) let customers pay at pickup</b></div><div class="track"><div class="fill" data-w="95"></div></div></div>
+      <div class="bar bottom"><div class="lbl"><span>Restaurants doing worst</span><b>about 1 in 3</b></div><div class="track"><div class="fill" data-w="33"></div></div></div>
+    </div>
+    <p class="src">MenuConnect audit, Nov 2026, 114 restaurants. It shows what the best restaurants do. It is not a promise of a result.</p>
+  </figure>
+
+  <h2>Before you turn it on</h2>
+  <div class="three">
+    <div class="card"><h3>Pickup</h3><p>Your counter staff take payment when the customer picks up. Make sure they know these orders show <b>Pay at restaurant</b> on the tablet and the ticket.</p></div>
+    <div class="card"><h3>Delivery</h3><p>Your drivers need a way to take payment: a cash float or a card machine.</p></div>
+    <div class="card"><h3>No-shows</h3><p>A pay-later order that's never picked up costs you the food. Most restaurants find this rare. If it becomes a problem, tell us through <b>Help</b>.</p></div>
+  </div>
+  <!-- Not confirmed by Brian's side: whether pay-later can be limited to pickup only or to smaller orders. The draft offered both; left out until confirmed. -->
+
+  <h2>Three steps</h2>
+  <div class="steps">
+    <div data-n="1">Ask us<br><small>(Help → Send a request)</small></div>
+    <div data-n="2">Tell your counter staff<br><small>(and drivers, for delivery)</small></div>
+    <div data-n="3">Test it<br><small>(Pay at restaurant at checkout)</small></div>
+  </div>
+
+  <figure>
+    <div class="shot"><b>Screenshot to come: checkout with Pay at restaurant</b>The customer checkout on a phone with <b>Pay at restaurant</b> outlined, on the Wok Bistro TEST restaurant's site<br><small>Needs Pay at restaurant turned on for the test restaurant</small></div>
+  </figure>
+
+  <div class="two">
+    <div class="do"><h3>Good to know</h3><ul class="tidy"><li>A Pay at restaurant order wasn't paid by card online, so there's nothing to refund. To take one out of your sales, <b>cancel</b> it in Orders (Lesson 12).</li><li>Card processing fees apply only to card orders. Cash orders don't have them (see your weekly statement, Lesson 3).</li></ul></div>
+    <div class="dont"><h3>Avoid</h3><ul class="tidy"><li>Turning it on before your counter staff know what these orders look like</li><li>Offering it for delivery if your drivers can't take payment</li></ul></div>
+  </div>
+
+  <h2>See if it worked</h2>
+  <p>After 4 weeks, open <b>Insights</b> and compare <b>visits that became orders</b> with the 4 weeks before. Look at the trend, not one week.</p>
+  <figure>
+    <div class="shot"><b>Screenshot to come: Insights</b>The "visits that became orders" number outlined<br><small>Needs a sign-in to the test restaurant</small></div>
+  </figure>
+</main>
+<script>
+function setState(s){
+  document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===s?'true':'false')});
+  var e=document.getElementById('end2');
+  if(s==='on'){e.className='node end ok';e.textContent='Orders, pays at pickup';document.getElementById('payrest').classList.remove('hide')}
+  else{e.className='node end lost';e.textContent='Leaves without ordering';document.getElementById('payrest').classList.add('hide')}
+}
+document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){setState(b.dataset.s)})});
+function bars(){document.querySelectorAll('#bars .fill').forEach(function(f){f.style.width=f.dataset.w+'%'})}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){bars();io.unobserve(e.target)}})},{threshold:.4});
+  io.observe(document.getElementById('bars'));
+}else{bars()}
+</script>
+</body>
+</html>
