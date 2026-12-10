@@ -26,7 +26,9 @@ expected = ["Welcome", "Signing in", "Your dashboard", "Weekly statements",
     "Cash, card & refunds", "Opening hours", "Split shifts", "Holidays & closures",
     "Close today safely", "Prices & availability", "Availability routine",
     "Photos & bilingual editing", "Orders", "Promotions", "Announcements", "We handle these",
-    "Ask for help clearly", "Kitchen tablet", "Owner routine", "Quick check"]
+    "Ask for help clearly", "Kitchen tablet", "Describe your dishes", "Options & add-ons",
+    "Answer every order", "Your Google order link", "Pay at the restaurant", "Delivery fees",
+    "Owner routine", "Quick check"]
 for name in ["index.html", "guide.html"]:
     source = (root / name).read_text()
     page = Page()

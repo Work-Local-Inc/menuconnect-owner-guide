@@ -667,7 +667,7 @@ main{padding:44px clamp(20px,5vw,64px) 80px;max-width:980px;width:100%;margin:0 
     <a class="overview-link video-link" href="/watch"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 16 16"><path d="M4 2.5v11L13.5 8z" fill="currentColor"/></svg><span>Video guide</span></a>
     <div class="progress">
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-      <div class="progress-label" id="progressLabel">0 of 19 lessons viewed</div>
+      <div class="progress-label" id="progressLabel">0 of 25 lessons viewed</div>
     </div>
   </div>
   <div class="rail-search" role="search">
@@ -699,7 +699,7 @@ main{padding:44px clamp(20px,5vw,64px) 80px;max-width:980px;width:100%;margin:0 
 </section>
 <nav class="quick-tools" aria-label="Quick help">
 <a href="#search" id="findTask">Find a task</a>
-<a href="#owner-routine" data-jump="18">Opening checklist</a>
+<a href="#owner-routine" data-jump="24">Opening checklist</a>
 <a href="#ask-for-help-clearly" data-jump="16">Get help</a>
 </nav>
 
@@ -729,7 +729,7 @@ main{padding:44px clamp(20px,5vw,64px) 80px;max-width:980px;width:100%;margin:0 
         <button class="bigbtn" id="setupPrimaryBtn">Start Owner Setup →</button>
         <button class="setup-reset" id="setupResetBtn" type="button" hidden>Reset progress</button>
       </div>
-      <p class="setup-status" id="setupStatus" role="status">5 short stages · 19 lessons · about 15 minutes</p>
+      <p class="setup-status" id="setupStatus" role="status">5 short stages · 25 lessons · about 25 minutes</p>
       <p class="setup-note" id="setupPersistenceNote">Progress is saved on this device so you can close the guide and continue later.</p>
       <ol class="setup-stages" aria-label="5 short stages">
         <li class="setup-stage" data-setup-stage="0">Access your portal</li>
@@ -1515,7 +1515,8 @@ main{padding:44px clamp(20px,5vw,64px) 80px;max-width:980px;width:100%;margin:0 
     <li>Give the zone a name, then set its delivery fee and minimum order. Farther zones can also get extra delivery time.</li>
     <li>Click Save zone. To change a zone later, click the pencil next to it; you can change its fee or drag its corners on the map.</li>
   </ol>
-  <p class="hint">Zones drawn here are saved but aren’t used for customer pricing yet, so check checkout on your storefront after a change.</p>
+  <p class="hint">The fee and minimum you save for each zone are what customers pay at checkout on your storefront. After a change, start a delivery order on your site to check.</p>
+  <p class="hint">Two exceptions. If a zone shows a fee ladder (like 3&lt;20,0&gt;20) instead of a dollar amount, that ladder sets the fee; clear the Fee tiers box to use your flat fee. If your restaurant is priced by distance, you see distance rows instead of the map, and those rows set the fee.</p>
   <figure class="artifact-figure screen-shot">
     <a class="shot-link" href="/assets/screens/delivery-zones.webp" target="_blank" rel="noopener"><img src="/assets/screens/delivery-zones.webp" alt="Screenshot of Delivery &amp; fees showing the delivery zones map with the Draw new zone button outlined." width="1600" height="750" loading="lazy" decoding="async"></a>
     <figcaption>Delivery &amp; fees: Draw new zone, then set each zone’s delivery fee and minimum order.</figcaption>
@@ -1664,9 +1665,218 @@ Please confirm before changing anything that moves money.</code></div>
   </figure>
 </section>
 
+<!-- ================= 17a GROW 1 DESCRIPTIONS ================= -->
+<section class="lesson" data-title="Describe your dishes" data-part="Grow your sales">
+  <div class="eyebrow">Lesson 18 · Grow your sales <span class="badge edit">You can edit</span></div>
+  <h1>Describe your dishes</h1>
+  <p class="lede">Customers can’t taste your menu, so your words do the selling. One clear line under a dish helps people choose it.</p>
+  <div class="quick-answer" data-rail="Add a description"><h2>Quick answer: Add a dish description</h2><p><b>Where:</b> Menu → open the dish.</p><p><b>Do this:</b> Type one short line in the Description box, in each language your menu uses (Lesson 11), then select Save changes.</p><p><b>Check:</b> Open your customer menu and make sure the line shows under the dish name.</p></div>
+  <figure class="artifact-figure screen-shot">
+    <a class="shot-link" href="/assets/screens/menu-dish-description.webp" target="_blank" rel="noopener"><img src="/assets/screens/menu-dish-description.webp" alt="Screenshot of a dish open in the menu editor, with the Description box outlined and the Save changes button below it." width="1600" height="865" loading="lazy" decoding="async"></a>
+    <figcaption>Menu → open the dish: type one line in the Description box, then select Save changes.</figcaption>
+  </figure>
+  <h2 style="margin-top:22px" data-rail="Weak or strong">Weak or strong?</h2>
+  <div class="status-grid">
+    <article class="info-card"><span class="badge viewonly">Weak</span><h3>Chicken Burger $13.99</h3><p>“A delicious burger with chicken.” It repeats the name, and “delicious” tells the customer nothing.</p></article>
+    <article class="info-card"><span class="badge edit">Strong</span><h3>Chicken Burger $13.99</h3><p>“Crispy chicken, house-made slaw and chipotle mayo on a toasted bun. Comes with fries.” It says what’s in it, what’s special and what comes with it.</p></article>
+  </div>
+  <p class="hint">The same dish, two ways. A made-up example.</p>
+  <h2 style="margin-top:22px">What a good description says</h2>
+  <p>One line, 8 to 20 words, with up to three parts:</p>
+  <ul class="checklist">
+    <li>What it is: the main ingredients.</li>
+    <li>What makes it yours, only if it’s true. For example, “made with our family recipe”.</li>
+    <li>What helps someone decide: size, spice, sides. For example, “Medium spicy. Comes with rice.”</li>
+  </ul>
+  <div class="callout"><b>Why it’s worth 10 minutes:</b><p>In the restaurants that turn the most visits into orders, about 2 in 3 dishes have a description. In the restaurants doing worst, fewer than half do.</p></div>
+  <p class="hint">MenuConnect audit, November 2026, 114 restaurants. It shows what the best restaurants do. It is not a promise of a result.</p>
+  <h2 style="margin-top:22px">Start here</h2>
+  <p>Start with your best sellers (Insights shows them) and the dishes people won’t know, such as house specials and combos. Keep going until about 2 in 3 dishes have a line. You don’t need to describe every can of pop.</p>
+  <div class="status-grid">
+    <article class="info-card"><span class="badge edit">Do</span><h3>Short and real</h3><p>One line a customer can read on a phone. Real ingredients and sizes. “Serves 2 to 3”, “Medium spicy”, “Comes with rice”.</p></article>
+    <article class="info-card"><span class="badge viewonly">Avoid</span><h3>Empty or risky words</h3><p>Repeating the dish name. “Delicious”, “the best”, “amazing”. Long paragraphs. Allergen or health claims: for allergies, ask customers to call you.</p></article>
+  </div>
+  <h2 style="margin-top:22px" data-rail="See if it worked">See if it worked</h2>
+  <p>Today, open Insights, choose 30D and write down Orders per visit. After 4 weeks, check it again. Busy seasons move this number too, so look at the trend, not one week.</p>
+  <figure class="artifact-figure screen-shot">
+    <a class="shot-link" href="/assets/screens/insights-orders-per-visit.webp" target="_blank" rel="noopener"><img src="/assets/screens/insights-orders-per-visit.webp" alt="Screenshot of Visitor journey in Insights with 30D chosen and the Orders per visit tile outlined." width="1600" height="409" loading="lazy" decoding="async"></a>
+    <figcaption>Insights → Visitor journey, 30D: the Orders per visit tile.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 17b GROW 2 OPTIONS ================= -->
+<section class="lesson" data-title="Options &amp; add-ons" data-part="">
+  <div class="eyebrow">Lesson 19 · Grow your sales <span class="badge edit">You can edit</span></div>
+  <h1>Add options and add-ons</h1>
+  <p class="lede">When people can choose their protein, a size or an extra, more of them find something that fits and finish the order.</p>
+  <div class="quick-answer" data-rail="Build a choice group"><h2>Quick answer: Add a choice to a dish</h2><p><b>Where:</b> Menu → open the dish → Modifiers → + Build a group.</p><p><b>Do this:</b> Name the group, for example “Choose your protein”. Add each option, with its extra price if it costs more. Tick Required if every customer must pick one.</p><p><b>Check:</b> Look at What the customer sees, click Save group, then check your customer menu.</p></div>
+  <figure class="artifact-figure screen-shot">
+    <a class="shot-link" href="/assets/screens/menu-build-group.webp" target="_blank" rel="noopener"><img src="/assets/screens/menu-build-group.webp" alt="Screenshot of the Build a group form with the Required box outlined, next to What the customer sees." width="1600" height="961" loading="lazy" decoding="async"></a>
+    <figcaption>Modifiers → + Build a group: name the group, add the options and prices, and tick Required if every customer must pick one.</figcaption>
+  </figure>
+  <h2 style="margin-top:22px">One dish or two?</h2>
+  <div class="status-grid">
+    <article class="info-card"><span class="badge viewonly">Harder</span><h3>Two dishes</h3><p>Chicken Pad Thai $15.99 and Beef Pad Thai $15.99. Customers who want shrimp still have to phone you.</p></article>
+    <article class="info-card"><span class="badge edit">Easier</span><h3>One dish, one choice</h3><p>Pad Thai $15.99. Choose your protein: Chicken, Beef, Shrimp (+$2). The kitchen gets its answer, and the menu is shorter to scroll.</p></article>
+  </div>
+  <p class="hint">The same dish, two ways. A made-up example.</p>
+  <h2 style="margin-top:22px">Two kinds of choices</h2>
+  <div class="status-grid">
+    <article class="info-card"><span class="badge edit">Required</span><h3>Answers the kitchen’s question</h3><p>Size, protein, spice level, sauce. The customer must answer before adding the dish, so nobody has to phone you to ask what it comes with. For example, “Choose your protein” or “Choose a size”.</p></article>
+    <article class="info-card"><span class="badge edit">Optional</span><h3>Lets people make it theirs</h3><p>Extra cheese, a side, a drink, an extra dip. Put a price on each one that costs more. For example, “Add extras” or “Add a side”.</p></article>
+  </div>
+  <div class="callout"><b>Why it’s worth the time:</b><p>In the restaurants that turn the most visits into orders, about 6 in 10 dishes have choices. In the restaurants doing worst, about 4 in 10. In the restaurants with the most returning customers, about 2 in 3.</p></div>
+  <p class="hint">MenuConnect audit, November 2026, 114 restaurants. It shows what the best restaurants do. It is not a promise of a result.</p>
+  <h2 style="margin-top:22px">Start here</h2>
+  <p>Start with your best sellers (Insights shows them), the dishes people phone about (“with shrimp?”, “is it spicy?”) and dishes that come in sizes. One dish with Small, Medium and Large is easier to read than three separate dishes.</p>
+  <div class="status-grid">
+    <article class="info-card"><span class="badge edit">Do</span><h3>A few short groups</h3><p>Required only for what the kitchen needs. A price on every add-on that costs more. A few short groups customers can scan.</p></article>
+    <article class="info-card"><span class="badge viewonly">Avoid</span><h3>Extra steps</h3><p>One long toppings list: split it into a few groups. Making a choice Required when most people don’t care. Options the kitchen can’t make, or prices that don’t match your own menu.</p></article>
+  </div>
+  <p class="hint">Deals: you can edit the choices inside an existing deal (Lesson 9), but a brand-new deal still goes through our team (Lesson 15).</p>
+  <h2 style="margin-top:22px">See if it worked</h2>
+  <p>Today, open Insights, choose 30D and write down Orders per visit. After 4 weeks, check it again. Busy seasons move this number too, so look at the trend, not one week.</p>
+  <figure class="artifact-figure screen-shot">
+    <a class="shot-link" href="/assets/screens/insights-orders-per-visit.webp" target="_blank" rel="noopener"><img src="/assets/screens/insights-orders-per-visit.webp" alt="Screenshot of Visitor journey in Insights with 30D chosen and the Orders per visit tile outlined." width="1600" height="409" loading="lazy" decoding="async"></a>
+    <figcaption>Insights → Visitor journey, 30D: the Orders per visit tile.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 17c GROW 3 TABLET ON ================= -->
+<section class="lesson" data-title="Answer every order" data-part="">
+  <div class="eyebrow">Lesson 20 · Grow your sales <span class="badge edit">You can edit</span></div>
+  <h1>Keep your tablet on and answer fast</h1>
+  <p class="lede">Every minute your tablet is off while you’re open, customers who try to order can’t. And an order nobody accepts in time can end in a refund and a customer who doesn’t come back.</p>
+  <div class="quick-answer" data-rail="Check the order sound"><h2>Quick answer: Make sure the tablet rings</h2><p><b>Where:</b> Tablet → Settings (gear icon at the bottom of the left menu).</p><p><b>Do this:</b> Check New-order sound is on and tap a sound to hear it. Keep the tablet plugged in, awake and on Wi-Fi all through your open hours.</p><p><b>Check:</b> Before service, make sure the tablet shows MenuConnect, not another app, and the volume is up.</p></div>
+  <figure class="artifact-figure screen-shot">
+    <a class="shot-link" href="/assets/screens/tablet-settings-top.webp" target="_blank" rel="noopener"><img src="/assets/screens/tablet-settings-top.webp" alt="Screenshot of the tablet Settings screen showing Printer, Auto-print, Auto-accept, and New-order sound." width="1459" height="1006" loading="lazy" decoding="async"></a>
+    <figcaption>Tablet → Settings: New-order sound is at the bottom of this part of the screen.</figcaption>
+  </figure>
+  <div class="callout"><b>Why it matters:</b><p>Restaurants that turn the most visits into orders have their tablet offline in open hours for under 40 minutes a month; those doing worst, almost 2 hours. Orders not answered in time: about 1 in 500 at the best restaurants, about 1 in 100 at those doing worst, 5 times more.</p></div>
+  <p class="hint">MenuConnect audit, November 2026, 114 restaurants. It shows what the best restaurants do. It is not a promise of a result.</p>
+  <h2 style="margin-top:22px" data-rail="Every day">Every day</h2>
+  <ul class="checklist">
+    <li>Before you open: the tablet is on, plugged in and showing MenuConnect, not another app. Volume up.</li>
+    <li>During service: accept each order as soon as it rings. If the kitchen is slammed, switch on Busy mode so customers are quoted longer times: on the tablet under Settings → Prep times (Lesson 17), or in your owner portal under Hours &amp; availability → Prep times.</li>
+    <li>If you must stop: use Turn off or Close early in Settings, or Pause pickup or Pause delivery for one service. Customers then see that you’re closed, instead of orders going unanswered.</li>
+    <li>At closing: leave the tablet plugged in. Busy mode turns itself off at closing.</li>
+  </ul>
+  <figure class="artifact-figure screen-shot">
+    <a class="shot-link" href="/assets/screens/hours-prep-busy.webp" target="_blank" rel="noopener"><img src="/assets/screens/hours-prep-busy.webp" alt="Screenshot of the Busy card under Prep times in the owner portal, with the Busy mode switch outlined and extra minutes for pickup and delivery." width="1600" height="630" loading="lazy" decoding="async"></a>
+    <figcaption>Owner portal → Hours &amp; availability → Prep times: the Busy mode switch. The tablet has the same switch under Settings → Prep times.</figcaption>
+  </figure>
+  <div class="status-grid">
+    <article class="info-card"><span class="badge edit">Do</span><h3>Ready every service</h3><p>Plugged in, awake and on Wi-Fi. Busy mode when the kitchen is behind. Turn off, Close early or Pause when you must stop.</p></article>
+    <article class="info-card"><span class="badge viewonly">Avoid</span><h3>Orders that ring out</h3><p>Letting new orders ring until someone’s free. The tablet on another app, on silent or with the volume down. Unplugging it at closing.</p></article>
+  </div>
+  <h2 style="margin-top:22px">When something’s wrong</h2>
+  <details class="quick-fix"><summary>No sound</summary><p>In Settings, turn New-order sound on. Turn the tablet’s volume up and make sure it isn’t on silent.</p></details>
+  <details class="quick-fix"><summary>It keeps going offline</summary><p>Most often it’s the internet, not the tablet. Move the router closer, or ask your internet provider to check it. Some restaurants fixed it by restarting or replacing their router.</p></details>
+  <details class="quick-fix"><summary>The tablet is broken or the battery is swollen</summary><p>Stop using it and contact us through Help.</p></details>
+  <h2 style="margin-top:22px">See if it worked</h2>
+  <p>Today, open Insights, choose 30D and write down Orders per visit. After 4 weeks, check it again. Busy seasons move this number too, so look at the trend, not one week.</p>
+  <figure class="artifact-figure screen-shot">
+    <a class="shot-link" href="/assets/screens/insights-orders-per-visit.webp" target="_blank" rel="noopener"><img src="/assets/screens/insights-orders-per-visit.webp" alt="Screenshot of Visitor journey in Insights with 30D chosen and the Orders per visit tile outlined." width="1600" height="409" loading="lazy" decoding="async"></a>
+    <figcaption>Insights → Visitor journey, 30D: the Orders per visit tile.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 17d GROW 4 GOOGLE ================= -->
+<section class="lesson" data-title="Your Google order link" data-part="">
+  <div class="eyebrow">Lesson 21 · Grow your sales <span class="badge edit">You can edit</span></div>
+  <h1>Link your Google profile</h1>
+  <p class="lede">Most people find a restaurant on Google Search or Maps. If its Order online button sends them to your MenuConnect site, they order from you directly, with no app in between.</p>
+  <h2 style="margin-top:22px">First: who looks after your Google listing?</h2>
+  <p>Many owners find it was set up years ago by a family member or a former manager. Find out which Google account manages it, then add your order link yourself. Want us to check your order link afterwards? Ask us through Help.</p>
+  <div class="quick-answer" data-rail="Add the order link"><h2>Quick answer: Add your order link on Google</h2><p><b>Where:</b> Your Google Business Profile. Sign in with the Google account that manages your listing.</p><p><b>Do this:</b> Open Food ordering and choose Add a link. Add your MenuConnect ordering address. Then select that link, choose Set as preferred, turn on Preferred for pickup and Preferred for delivery, then select Save.</p><p><b>Check:</b> On your phone, search your restaurant on Google Maps, tap Order online and make sure your own site is shown first.</p></div>
+  <p class="hint">Google changes these screens often. If you can’t find them, ask us through Help and we’ll walk you through it.</p>
+  <div class="callout"><b>Why it’s worth it:</b><p>About 45% of the restaurants that turn the most visits into orders have their Google link set, and about 73% of those with the most returning customers. Among the restaurants doing worst, about 9%.</p></div>
+  <p class="hint">MenuConnect audit, November 2026, 114 restaurants. It shows what the best restaurants do. It is not a promise of a result.</p>
+  <div class="status-grid">
+    <article class="info-card"><span class="badge edit">Do</span><h3>Your own site first</h3><p>Set your own link as preferred. Keep your hours on Google the same as in MenuConnect (Lesson 5), so customers aren’t sent to a closed restaurant. Test it yourself on your phone.</p></article>
+    <article class="info-card"><span class="badge viewonly">Avoid</span><h3>Hiding every link</h3><p>Turning off food ordering on your profile: that hides every ordering link, including yours. Guessing who manages your listing: find out first.</p></article>
+  </div>
+  <h2 style="margin-top:22px">See if it worked</h2>
+  <p>Today, open Insights, choose 30D and write down Orders per visit. After 4 weeks, check it again, and check the visits from Google under Where customers come from. Busy seasons move this number too, so look at the trend, not one week.</p>
+  <figure class="artifact-figure screen-shot">
+    <a class="shot-link" href="/assets/screens/insights-orders-per-visit.webp" target="_blank" rel="noopener"><img src="/assets/screens/insights-orders-per-visit.webp" alt="Screenshot of Visitor journey in Insights with 30D chosen and the Orders per visit tile outlined." width="1600" height="409" loading="lazy" decoding="async"></a>
+    <figcaption>Insights → Visitor journey, 30D: the Orders per visit tile.</figcaption>
+  </figure>
+  <figure class="artifact-figure screen-shot">
+    <a class="shot-link" href="/assets/screens/insights-google-visits.webp" target="_blank" rel="noopener"><img src="/assets/screens/insights-google-visits.webp" alt="Screenshot of Where customers come from in Insights, with the Google row outlined." width="1600" height="498" loading="lazy" decoding="async"></a>
+    <figcaption>Insights → Where customers come from: the Google row shows visits that first came from Google.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 17e GROW 5 PAY AT RESTAURANT ================= -->
+<section class="lesson" data-title="Pay at the restaurant" data-part="">
+  <div class="eyebrow">Lesson 22 · Grow your sales</div>
+  <h1>Offer pay at pickup or at the door</h1>
+  <p class="lede">Some customers don’t want to type a card number on their phone, or would rather pay cash. If paying online is the only way, some of them leave before ordering.</p>
+  <div class="quick-answer" data-rail="Turn on pay at the restaurant"><h2>Quick answer: Let customers pay when they get the food</h2><p><b>Where:</b> Help → Send a request.</p><p><b>Do this:</b> Ask us to let customers pay when they get the food: at pickup, and at the door for delivery if your drivers take payment. Say which ways you accept: cash, debit, credit.</p><p><b>Check:</b> On your own site, start a pickup order and make sure Pay at pickup shows at checkout. For delivery, make sure the ways you accept show: Cash, Debit at door or Credit at door.</p></div>
+  <p class="hint">Our team turns this on for you; there’s no switch for it on your dashboard.</p>
+  <figure class="artifact-figure screen-shot">
+    <a class="shot-link" href="/assets/screens/help-request-pay-at-restaurant.webp" target="_blank" rel="noopener"><img src="/assets/screens/help-request-pay-at-restaurant.webp" alt="Screenshot of the Help page’s New request form filled in to ask for Pay at restaurant: Category, Subject, Message and the Send request button, outlined." width="1600" height="565" loading="lazy" decoding="async"></a>
+    <figcaption>Help → New request: for example, the subject “Please turn on Pay at restaurant”. Say which ways you accept, then Send request.</figcaption>
+  </figure>
+  <div class="callout"><b>Why it’s worth it:</b><p>Almost all of the restaurants that turn the most visits into orders (91 to 100%) let customers pay at pickup. Among the restaurants doing worst, about 1 in 3.</p></div>
+  <p class="hint">MenuConnect audit, November 2026, 114 restaurants. It shows what the best restaurants do. It is not a promise of a result.</p>
+  <h2 style="margin-top:22px">Before you turn it on</h2>
+  <div class="status-grid">
+    <article class="info-card"><span class="badge viewonly">Pickup</span><h3>Your counter staff</h3><p>They take payment when the customer picks up. Make sure they know these orders show NOT PAID · COLLECT on the kitchen tablet and Payment Status: NOT PAID on the printed ticket, so they collect the money.</p></article>
+    <article class="info-card"><span class="badge viewonly">Delivery</span><h3>Your drivers</h3><p>They need a way to take payment: a cash float, or a card machine for card at the door.</p></article>
+    <article class="info-card"><span class="badge viewonly">No-shows</span><h3>An order nobody picks up</h3><p>A pay-later order that’s never picked up costs you the food. If it becomes a problem, tell us through Help.</p></article>
+  </div>
+  <div class="status-grid">
+    <article class="info-card"><span class="badge viewonly">Good to know</span><h3>Nothing to refund</h3><p>A Pay at restaurant order wasn’t paid by card online, so there’s nothing to refund. To take one out of your sales, cancel it in Orders (Lesson 12). Card processing fees apply only to card orders (Lesson 3).</p></article>
+    <article class="info-card"><span class="badge viewonly">Avoid</span><h3>Surprising your staff</h3><p>Turning it on before your counter staff know what these orders look like. Offering it for delivery if your drivers can’t take payment.</p></article>
+  </div>
+  <h2 style="margin-top:22px">See if it worked</h2>
+  <p>Today, open Insights, choose 30D and write down Orders per visit. After 4 weeks, check it again. Busy seasons move this number too, so look at the trend, not one week.</p>
+  <figure class="artifact-figure screen-shot">
+    <a class="shot-link" href="/assets/screens/insights-orders-per-visit.webp" target="_blank" rel="noopener"><img src="/assets/screens/insights-orders-per-visit.webp" alt="Screenshot of Visitor journey in Insights with 30D chosen and the Orders per visit tile outlined." width="1600" height="409" loading="lazy" decoding="async"></a>
+    <figcaption>Insights → Visitor journey, 30D: the Orders per visit tile.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 17f GROW 6 DELIVERY FEES ================= -->
+<section class="lesson" data-title="Delivery fees" data-part="">
+  <div class="eyebrow">Lesson 23 · Grow your sales <span class="badge edit">You can edit</span></div>
+  <h1>Keep delivery fees low, skip the service fee</h1>
+  <p class="lede">Customers see the fees right before they pay. A high delivery fee, or an extra service fee on top, is one of the most common reasons people leave at checkout.</p>
+  <div class="quick-answer" data-rail="Set fees and minimums"><h2>Quick answer: Set your delivery fee and minimum order</h2><p><b>Where:</b> Your dashboard → Delivery zones (the page is called Delivery &amp; fees). It’s easiest on a computer; on a phone it isn’t in the bottom bar, so use the Delivery zones card or the menu button at the top.</p><p><b>Do this:</b> Click the pencil next to a zone, set its delivery fee (for example about $1.99 in your closest zone) and its minimum order, and click Save zone. To remove a service fee, ask us through Help.</p><p><b>Check:</b> Start a delivery order on your own site and look at the fees at checkout.</p></div>
+  <p class="hint">Two exceptions. If a zone shows a fee ladder (like 3&lt;20,0&gt;20) instead of a dollar amount, that ladder sets the fee; clear the Fee tiers box to use your flat fee. If your restaurant is priced by distance, you see distance rows instead of the map, and those rows set the fee.</p>
+  <figure class="artifact-figure screen-shot">
+    <a class="shot-link" href="/assets/screens/delivery-zone-fees.webp" target="_blank" rel="noopener"><img src="/assets/screens/delivery-zone-fees.webp" alt="Screenshot of Delivery &amp; fees with the delivery zones map and the Zones list, each zone’s fee and minimum order outlined." width="1600" height="730" loading="lazy" decoding="async"></a>
+    <figcaption>Delivery &amp; fees: each zone has its own delivery fee and minimum order.</figcaption>
+  </figure>
+  <p class="hint">The fee and minimum you save for each zone are what customers pay at checkout on your storefront (Lesson 15).</p>
+  <h2 style="margin-top:22px">Under the minimum</h2>
+  <p>If a delivery order is under the minimum for its zone, the customer can’t place it. Checkout says how much more to add, for example “Minimum delivery order is $15.00. Add $3.00 more to continue.” The minimum counts the food after your restaurant’s discounts. Pickup has no minimum.</p>
+  <div class="callout"><b>What the best restaurants charge:</b><p>In the restaurants that turn the most visits into orders, the delivery fee in the closest zone is about $1.99, and none of them adds a service fee. In the restaurants doing worst, it’s about $3, and about 1 in 11 add a service fee.</p></div>
+  <p class="hint">MenuConnect audit, November 2026, 114 restaurants. It shows what the best restaurants do. It is not a promise of a result.</p>
+  <h2 style="margin-top:22px">How to think about it</h2>
+  <ul class="checklist">
+    <li>A low fee in your closest zone. That’s where most orders come from; farther zones can cost more.</li>
+    <li>A minimum order, not a high fee. Restaurants with the biggest orders keep the fee normal but set a higher minimum order: about $26, against about $10 for those with the smallest orders.</li>
+    <li>One fee, not two. If you need more per order, a slightly higher menu price is easier for customers to accept than a separate service fee.</li>
+  </ul>
+  <p class="hint">It’s your decision: fees are your money. Try a change for 4 weeks and compare.</p>
+  <div class="status-grid">
+    <article class="info-card"><span class="badge edit">Do</span><h3>Low close, higher far</h3><p>A low fee in your closest zone. Higher fees only for farther zones. A minimum order to protect small orders.</p></article>
+    <article class="info-card"><span class="badge viewonly">Avoid</span><h3>Fees that stack</h3><p>A service fee on top of the delivery fee. The same high fee in every zone.</p></article>
+  </div>
+  <h2 style="margin-top:22px">See if it worked</h2>
+  <p>Today, open Insights, choose 30D and write down Orders per visit. After 4 weeks, check it again. Busy seasons move this number too, so look at the trend, not one week.</p>
+  <figure class="artifact-figure screen-shot">
+    <a class="shot-link" href="/assets/screens/insights-orders-per-visit.webp" target="_blank" rel="noopener"><img src="/assets/screens/insights-orders-per-visit.webp" alt="Screenshot of Visitor journey in Insights with 30D chosen and the Orders per visit tile outlined." width="1600" height="409" loading="lazy" decoding="async"></a>
+    <figcaption>Insights → Visitor journey, 30D: the Orders per visit tile.</figcaption>
+  </figure>
+</section>
+
 <!-- ================= 17 OWNER ROUTINE ================= -->
 <section class="lesson" data-title="Owner routine" data-part="Wrap up">
-  <div class="eyebrow">Lesson 18 · Daily, weekly &amp; seasonal</div>
+  <div class="eyebrow">Lesson 24 · Daily, weekly &amp; seasonal</div>
   <h1>A practical operating routine</h1>
   <p class="lede">The portal works best when it becomes part of opening, service, weekly bookkeeping, and holiday planning—not something opened only after a customer reports a problem.</p>
   <div id="openingReference" class="quick-answer"><h2>Before service: opening checklist</h2><p>Use this each shift. Ticks are a reminder in this guide, not a check of your restaurant systems. They reset when you reload the page.</p><div class="opening-list"><label><input type="checkbox" class="opening-check"><span>Confirm today’s customer-facing hours and any holiday or vacation exception.</span></label><label><input type="checkbox" class="opening-check"><span>Review sold-out dishes; restore only the items the kitchen can make.</span></label><label><input type="checkbox" class="opening-check"><span>Check that current menu prices and active offers are correct.</span></label><label><input type="checkbox" class="opening-check"><span>Check the tablet, printer, internet, staffing, and kitchen readiness.</span></label><label><input type="checkbox" class="opening-check"><span>Open the customer storefront and verify the result of any changes.</span></label></div><p id="openingCount" role="status">0 of 5 checked</p><div class="quick-actions"><button class="btn" id="resetOpening" type="button">Reset checklist</button><button class="btn" id="printReference" type="button">Print one-page reference</button></div><h3>During service</h3><p><b>Sold out:</b> Menu → find the dish → 86 (hide) → verify the customer menu.</p><p><b>Close early:</b> Hours &amp; availability → close for today → verify the storefront. Check existing orders separately.</p><p><b>Order issue:</b> Before acceptance, reject or cancel on the tablet. After acceptance, refund it yourself in Orders.</p><h3>Need help?</h3><p>Open Help on your dashboard and choose Send a request. Include the restaurant, exact order or item, current status, requested outcome, and date.</p><p>Full guide: guide.menuconnect.ca/start</p></div>
@@ -1683,7 +1893,7 @@ Please confirm before changing anything that moves money.</code></div>
 
 <!-- ================= 18 QUIZ ================= -->
 <section class="lesson" data-title="Quick check" data-part="">
-  <div class="eyebrow">Lesson 19 · Final check</div>
+  <div class="eyebrow">Lesson 25 · Final check</div>
   <h1>Who does it — you, or Menu.ca?</h1>
   <p class="lede">Fifteen everyday situations covering money, hours, menu accuracy, orders, offers, photos, and bilingual editing. Tap who handles each one and review the explanation.</p>
   <div style="margin-top:24px">
@@ -1734,7 +1944,7 @@ function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearT
 var lessons=$$('.lesson');
 var railNav=$('#railNav');
 var current=0;
-var setupStages=[[1,2],[3,4],[5,6,7,8],[9,10,11],[12,13,14,15,16,17,18,19]];
+var setupStages=[[1,2],[3,4],[5,6,7,8],[9,10,11],[12,13,14,15,16,17,18,19,20,21,22,23,24,25]];
 var progressBackend=window.MenuConnectProgress.selectStorage(window);
 var progressStore=window.MenuConnectProgress.createStore(progressBackend.storage,{total:lessons.length-1,stages:setupStages,persistent:progressBackend.persistent});
 var lessonSlugs=lessons.map(function(sec,i){return i===0?'welcome':sec.getAttribute('data-title').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')});
@@ -1917,7 +2127,7 @@ function updateProgress(state){
     $('#setupStatus').textContent=state.viewedCount+' of '+total+' lessons reviewed · '+state.completedStages+' of 5 stages complete';
   }else{
     $('#setupPrimaryBtn').textContent='Start Owner Setup →';
-    $('#setupStatus').textContent='5 short stages · 19 lessons · about 15 minutes';
+    $('#setupStatus').textContent='5 short stages · 25 lessons · about 25 minutes';
   }
   return state;
 }

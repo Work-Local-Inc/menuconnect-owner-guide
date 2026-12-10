@@ -126,7 +126,7 @@ test('malformed or out-of-range saved progress is safely normalized', () => {
 });
 
 test('the curriculum matches the guide and the default lesson count', () => {
-  assert.equal(total, 19);
+  assert.equal(total, 25);
   assert.deepEqual(stages.flat(), Array.from({ length: total }, (_, i) => i + 1));
   const byDefault = progress.createStore(storageWith());
   byDefault.markViewed(total);
