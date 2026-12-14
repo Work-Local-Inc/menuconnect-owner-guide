@@ -1,0 +1,50 @@
+1
+00:00:02,236 --> 00:00:06,888
+Open Delivery and fees. Everything
+about delivery is on this one page.
+
+2
+00:00:07,757 --> 00:00:10,896
+This switch turns delivery
+on or off for your restaurant.
+
+3
+00:00:10,956 --> 00:00:12,889
+Change it, then press Save.
+
+4
+00:00:13,756 --> 00:00:17,496
+To turn delivery on, you need at
+least one zone with a fee or a minimum.
+
+5
+00:00:18,365 --> 00:00:23,174
+Zones mark the area you deliver to. To draw
+or change them, watch our video How to set up
+
+6
+00:00:23,234 --> 00:00:24,601
+your delivery zones.
+
+7
+00:00:25,467 --> 00:00:29,663
+Under each zone you see its delivery fee
+and minimum; press the pencil to change them.
+
+8
+00:00:34,944 --> 00:00:37,484
+Type the new fee and minimum, then save.
+
+9
+00:00:42,916 --> 00:00:45,384
+The new numbers show
+under the zone right away.
+
+10
+00:00:47,500 --> 00:00:51,355
+Busy night? You can also pause
+delivery from your kitchen tablet.
+
+11
+00:00:51,415 --> 00:00:54,120
+Watch How to pause delivery on your tablet.
