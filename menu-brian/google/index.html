@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c2230">
+  <title>Your Google listing | Menu.ca</title>
+  <!-- Opened from a printed slip. Not linked from the rest of the site on purpose.
+       Google's button names come from its own help page, read 2026-12-30:
+       https://support.google.com/business/answer/3403100?hl=en
+       https://support.google.com/business/answer/3403100?hl=fr-CA -->
+  <style>
+    :root {
+      --red: #ff4545;
+      --navy: #0c2230;
+      --ink: #10242f;
+      --muted: #4d5f68;
+      --teal: #118c83;
+      --teal-soft: #dff4f0;
+      --mist: #edf6f4;
+      --paper: #fbfaf7;
+      --white: #ffffff;
+      --line: #dce4e3;
+      --yellow: #f4c64f;
+      color-scheme: light;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Ubuntu, "Segoe UI", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ol { margin: 0; }
+    h1, h2, h3 {
+      color: var(--navy);
+      font-family: "Liberation Sans", Arial, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+    .shell { width: min(calc(100% - 32px), 1080px); margin-inline: auto; }
+    :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+    /* The two radio buttons switch the language without JavaScript. */
+    .lang-input { position: absolute; top: 0; width: 1px; height: 1px; margin: 0; opacity: 0; }
+    #lang-en:checked ~ * .fr, #lang-fr:checked ~ * .en { display: none; }
+
+    .top { padding: 14px 0 34px; background: var(--navy); color: var(--white); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand img { display: block; width: 38px; height: 38px; }
+    .brand-name { font-size: 1.06rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
+    .brand-name b { color: var(--red); font-weight: inherit; }
+    .brand-name small { display: block; color: #d8e4e8; font-size: .8rem; font-weight: 400; letter-spacing: 0; }
+    .langs { display: flex; flex: none; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.13); }
+    .langs label {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: .875rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #lang-en:checked ~ .top [for="lang-en"], #lang-fr:checked ~ .top [for="lang-fr"] { background: var(--white); color: var(--navy); }
+    #lang-en:focus-visible ~ .top [for="lang-en"], #lang-fr:focus-visible ~ .top [for="lang-fr"] { outline: 3px solid var(--yellow); outline-offset: 2px; }
+    h1 { max-width: 17em; margin-top: 32px; color: var(--white); font-size: clamp(2rem, 1.35rem + 2.9vw, 3.4rem); }
+    h1 em { color: #ff7373; font-style: normal; }
+    .why { max-width: 36em; margin-top: 14px; color: #d8e4e8; font-size: 1.125rem; }
+
+    main { padding: 30px 0 44px; }
+    h2 { margin-bottom: 16px; font-size: 1.6rem; }
+    .steps { display: grid; gap: 14px; }
+    .step { padding: 20px 18px 22px; border: 1px solid var(--line); border-radius: 22px; background: var(--white); }
+    .step h3 { display: flex; align-items: center; gap: 12px; font-size: 1.28rem; }
+    .num {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 1.1rem;
+      letter-spacing: 0;
+    }
+    .step > p { margin-top: 12px; }
+    .address {
+      display: block;
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px 8px;
+      border: 2px dashed #9fb4b3;
+      border-radius: 14px;
+      background: var(--mist);
+      color: var(--navy);
+      font: 700 1.3rem/1.3 Ubuntu, "Segoe UI", sans-serif;
+      text-align: center;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 54px;
+      margin-top: 12px;
+      padding: 8px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--red);
+      color: #201214;
+      font: 800 1.0625rem/1.2 Ubuntu, "Segoe UI", sans-serif;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .button[hidden] { display: none; }
+    .button.dark { background: var(--navy); color: var(--white); }
+    .button svg { flex: none; width: 19px; height: 19px; }
+    .note { color: var(--muted); font-size: 1rem; }
+    .note:empty { display: none; }
+
+    /* What to tap in Google, in order. A route, so it does not look like buttons. */
+    .route { margin-top: 18px; padding: 0; list-style: none; }
+    .route li { position: relative; padding: 0 0 14px 28px; }
+    .route li:last-child { padding-bottom: 0; }
+    .route li::before {
+      content: "";
+      position: absolute;
+      top: .36em;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border: 3px solid var(--teal);
+      border-radius: 50%;
+      background: var(--white);
+    }
+    .route li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: calc(.36em + 16px);
+      bottom: -.36em;
+      left: 9px;
+      width: 2px;
+      background: #a9d3ce;
+    }
+    .route b { color: var(--navy); }
+    .route svg { display: inline-block; width: 20px; height: 20px; vertical-align: -4px; }
+
+    .after { display: grid; gap: 22px; margin-top: 28px; }
+    .after h2 { margin-bottom: 6px; }
+    .access { padding: 20px 18px; border-radius: 22px; background: var(--teal-soft); }
+    .access h2 { font-size: 1.28rem; }
+    .help { display: grid; gap: 6px; margin-top: 26px; }
+    .help a { display: inline-block; padding: 10px 0; color: var(--navy); font-weight: 700; text-underline-offset: 3px; }
+
+    @media (min-width: 380px) { .langs label { padding: 0 14px; } }
+    @media (min-width: 960px) {
+      .top { padding: 20px 0 52px; }
+      h1 { margin-top: 48px; }
+      main { padding: 44px 0 64px; }
+      .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .step { padding: 24px 22px 26px; }
+      .after { grid-template-columns: 1fr 2fr; gap: 18px; align-items: center; }
+      .access { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <input class="lang-input" type="radio" name="lang" id="lang-en" autocomplete="off" checked>
+  <input class="lang-input" type="radio" name="lang" id="lang-fr" autocomplete="off">
+  <script>
+    // Start in the phone's language. Runs before the text is drawn, so nothing flashes.
+    (function () {
+      var en = document.getElementById('lang-en'), fr = document.getElementById('lang-fr');
+      var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+      for (var i = 0; i < wanted.length; i++) {
+        if (/^fr/i.test(wanted[i])) { fr.checked = true; break; }
+        if (/^en/i.test(wanted[i])) break;
+      }
+      function name() {
+        document.documentElement.lang = fr.checked ? 'fr-CA' : 'en';
+        document.title = fr.checked ? 'Votre fiche Google | Menu.ca' : 'Your Google listing | Menu.ca';
+      }
+      en.addEventListener('change', name);
+      fr.addEventListener('change', name);
+      name();
+    })();
+  </script>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="19" r="2.1"/></g></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="shell">
+      <div class="nav">
+        <div class="brand">
+          <img src="data:image/png;base64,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" alt="" width="40" height="40">
+          <div class="brand-name">Menu<b>Connect</b> <small class="en">by Menu.ca</small><small class="fr" lang="fr-CA">par Menu.ca</small></div>
+        </div>
+        <div class="langs">
+          <label for="lang-en" lang="en">English</label>
+          <label for="lang-fr" lang="fr-CA">Français</label>
+        </div>
+      </div>
+      <div class="en" lang="en">
+        <h1>Get more online orders from Google. <em>Free.</em></h1>
+        <p class="why">One pizzeria’s online sales went up 87% the week after we set this up.</p>
+      </div>
+      <div class="fr" lang="fr-CA">
+        <h1>Obtenez plus de commandes en ligne grâce à Google. <em>C’est gratuit.</em></h1>
+        <p class="why">Les ventes en ligne d’une pizzeria ont augmenté de 87&nbsp;% la semaine après que nous avons mis cela en place.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="en" lang="en">
+      <h2>Follow the 3 steps</h2>
+      <div class="steps">
+        <section class="step">
+          <h3><span class="num">1</span> Copy our email address</h3>
+          <input class="address" type="text" value="brian@menu.ca" aria-label="Our email address" autocomplete="off" readonly>
+          <button class="button dark" type="button" data-copied="Copied" data-hold="Press and hold the address to copy it." hidden>Copy</button>
+          <p class="note" role="status"></p>
+        </section>
+        <section class="step">
+          <h3><span class="num">2</span> Open your Google listing</h3>
+          <p>Sign in with the Google account that owns the listing.</p>
+          <a class="button" href="https://www.google.com/search?q=my+business&amp;hl=en" target="_blank" rel="noopener">Open my Google listing <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <ol class="route" role="list">
+            <li>Tap <b>More</b> <svg aria-hidden="true"><use href="#i-more"/></svg></li>
+            <li>Tap <b>Business Profile settings</b></li>
+            <li>Tap <b>People and access</b></li>
+          </ol>
+        </section>
+        <section class="step">
+          <h3><span class="num">3</span> Add us as a manager</h3>
+          <ol class="route" role="list">
+            <li>Tap <b>Add</b></li>
+            <li>Paste <b>brian@menu.ca</b></li>
+            <li>Choose <b>Manager</b></li>
+            <li>Tap <b>Invite</b></li>
+          </ol>
+        </section>
+      </div>
+      <div class="after">
+        <div>
+          <h2>We do the rest</h2>
+          <p>Google emails you when we accept.</p>
+        </div>
+        <div class="access">
+          <h2>You stay the owner</h2>
+          <p>We can edit your listing, like hours, links and photos, but we can’t delete it or add or remove people. You can remove us whenever you want, in People and access.</p>
+        </div>
+      </div>
+      <div class="help note">
+        <p>Can’t find People and access in your browser? Look in the Google Maps app.</p>
+        <p>Stuck? <a href="mailto:restaurants@menu.ca?subject=Google%20listing">Email us</a></p>
+      </div>
+    </div>
+
+    <div class="fr" lang="fr-CA">
+      <h2>Suivez les 3 étapes</h2>
+      <div class="steps">
+        <section class="step">
+          <h3><span class="num">1</span> Copiez notre adresse courriel</h3>
+          <input class="address" type="text" value="brian@menu.ca" aria-label="Notre adresse courriel" autocomplete="off" readonly>
+          <button class="button dark" type="button" data-copied="Copié" data-hold="Gardez le doigt sur l’adresse pour la copier." hidden>Copier</button>
+          <p class="note" role="status"></p>
+        </section>
+        <section class="step">
+          <h3><span class="num">2</span> Ouvrez votre fiche Google</h3>
+          <p>Connectez-vous avec le compte Google propriétaire de la fiche.</p>
+          <a class="button" href="https://www.google.com/search?q=my+business&amp;hl=fr-CA" target="_blank" rel="noopener">Ouvrir ma fiche Google <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <ol class="route" role="list">
+            <li>Touchez <b>Plus</b> <svg aria-hidden="true"><use href="#i-more"/></svg></li>
+            <li>Touchez <b>Paramètres du profil d’entreprise</b></li>
+            <li>Touchez <b>Personnes et accès</b></li>
+          </ol>
+        </section>
+        <section class="step">
+          <h3><span class="num">3</span> Ajoutez-nous comme gestionnaire</h3>
+          <ol class="route" role="list">
+            <li>Touchez <b>Ajouter</b></li>
+            <li>Collez <b>brian@menu.ca</b></li>
+            <li>Choisissez <b>Gestionnaire</b></li>
+            <li>Touchez <b>Inviter</b></li>
+          </ol>
+        </section>
+      </div>
+      <div class="after">
+        <div>
+          <h2>Nous nous occupons du reste</h2>
+          <p>Google vous envoie un courriel quand nous acceptons.</p>
+        </div>
+        <div class="access">
+          <h2>Vous restez propriétaire</h2>
+          <p>Nous pouvons modifier votre fiche, comme les heures, les liens et les photos, mais nous ne pouvons pas la supprimer, ni ajouter ou retirer des personnes. Vous pouvez nous retirer quand vous voulez, dans Personnes et accès.</p>
+        </div>
+      </div>
+      <div class="help note">
+        <p>Sur certains téléphones, Google écrit plutôt «&nbsp;Utilisateurs et accès&nbsp;» et «&nbsp;Administrateur&nbsp;».</p>
+        <p>Vous ne trouvez pas Personnes et accès dans votre navigateur? Regardez dans l’appli Google Maps.</p>
+        <p>Un problème? <a href="mailto:restaurants@menu.ca?subject=Fiche%20Google">Écrivez-nous</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Copy button. If the phone blocks copying, the address is selected and the owner is told what to do.
+    document.querySelectorAll('button[data-copied]').forEach(function (button) {
+      var address = button.previousElementSibling, status = button.nextElementSibling, label = button.textContent;
+      button.hidden = false;
+      function done() {
+        button.textContent = button.dataset.copied;
+        status.textContent = '';
+        setTimeout(function () { button.textContent = label; }, 4000);
+      }
+      function fallback() {
+        var ok = false;
+        address.focus();
+        address.setSelectionRange(0, address.value.length);
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        if (ok) done(); else status.textContent = button.dataset.hold;
+      }
+      button.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(address.value).then(done, fallback);
+        else fallback();
+      });
+    });
+  </script>
+</body>
+</html>
