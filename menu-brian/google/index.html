@@ -80,6 +80,15 @@
 
     main { padding: 30px 0 44px; }
     h2 { margin-bottom: 16px; font-size: 1.6rem; }
+    .watch { width: min(100%, 360px); margin: 0 auto 34px; }
+    .watch h2 { margin-bottom: 4px; }
+    .watch p { margin-bottom: 12px; }
+    .watch video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; background: var(--navy); }
+    .player { position: relative; }
+    .play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .play[hidden] { display: none; }
+    .play svg { width: 88px; height: 88px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 5px var(--white), 0 8px 24px rgba(0,0,0,.45); }
+
     .steps { display: grid; gap: 14px; }
     .step { padding: 20px 18px 22px; border: 1px solid var(--line); border-radius: 22px; background: var(--white); }
     .step h3 { display: flex; align-items: center; gap: 12px; font-size: 1.28rem; }
@@ -236,6 +245,17 @@
 
   <main class="shell">
     <div class="en" lang="en">
+      <section class="watch">
+        <h2>Watch how</h2>
+        <p class="note">45 seconds. No sound.</p>
+        <div class="player">
+        <video controls playsinline preload="none" width="1080" height="1920" poster="/google/en-video.jpg" aria-label="Video without sound. It shows the same 3 steps as the pictures below.">
+          <source src="/google/en-video.mp4" type="video/mp4">
+          <a href="/google/en-video.mp4">Watch the video</a>
+        </video>
+        <button class="play" type="button" aria-label="Watch the video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 6.8v10.4L17.6 12z" fill="#fff"/></svg></button>
+        </div>
+      </section>
       <h2>Follow the 3 steps</h2>
       <div class="steps">
         <section class="step">
@@ -304,6 +324,17 @@
     </div>
 
     <div class="fr" lang="fr-CA">
+      <section class="watch">
+        <h2>Regardez comment faire</h2>
+        <p class="note">45 secondes. Sans son.</p>
+        <div class="player">
+        <video controls playsinline preload="none" width="1080" height="1920" poster="/google/fr-video.jpg" aria-label="Vidéo sans son. Elle montre les mêmes 3 étapes que les images ci-dessous.">
+          <source src="/google/fr-video.mp4" type="video/mp4">
+          <a href="/google/fr-video.mp4">Regarder la vidéo</a>
+        </video>
+        <button class="play" type="button" aria-label="Regarder la vidéo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 6.8v10.4L17.6 12z" fill="#fff"/></svg></button>
+        </div>
+      </section>
       <h2>Suivez les 3 étapes</h2>
       <div class="steps">
         <section class="step">
@@ -393,6 +424,20 @@
       button.addEventListener('click', function () {
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(address.value).then(done, fallback);
         else fallback();
+      });
+    });
+
+    // One big play button on the poster. Without JavaScript the browser's own controls are there.
+    document.querySelectorAll('.play').forEach(function (button) {
+      var video = button.previousElementSibling;
+      video.controls = false;
+      button.hidden = false;
+      button.addEventListener('click', function () {
+        button.hidden = true;
+        video.controls = true;
+        video.focus();
+        var started = video.play();
+        if (started) started.catch(function () {});
       });
     });
   </script>
