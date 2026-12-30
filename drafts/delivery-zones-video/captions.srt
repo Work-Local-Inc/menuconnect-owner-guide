@@ -1,0 +1,79 @@
+1
+00:00:01,035 --> 00:00:04,487
+In this video, you'll see your
+delivery zones and draw a new one.
+
+2
+00:00:05,908 --> 00:00:09,552
+From your dashboard, open Delivery
+and fees in the menu at the top.
+
+3
+00:00:10,424 --> 00:00:14,740
+The map shows your delivery zones.
+Each coloured shape is one zone.
+
+4
+00:00:15,609 --> 00:00:19,229
+Under the map, each zone shows
+its delivery fee and minimum order.
+
+5
+00:00:20,098 --> 00:00:22,470
+To add a zone, click Draw new zone.
+
+6
+00:00:23,340 --> 00:00:26,528
+Click around the area you
+deliver to, one point at a time.
+
+7
+00:00:34,379 --> 00:00:36,871
+Click your first point
+again to close the shape.
+
+8
+00:00:37,744 --> 00:00:39,396
+Give the zone a name.
+
+9
+00:00:40,266 --> 00:00:42,374
+Set the delivery fee for this zone,
+
+10
+00:00:43,246 --> 00:00:44,898
+and the minimum order.
+
+11
+00:00:45,945 --> 00:00:49,445
+You can also add extra delivery
+time for zones that are farther away.
+
+12
+00:00:50,315 --> 00:00:54,463
+Click Save zone. Your new zone
+appears on the map and in the list.
+
+13
+00:00:55,335 --> 00:00:58,061
+To change a zone later,
+click the pencil next to it.
+
+14
+00:00:58,121 --> 00:01:01,859
+You can update its fee, or drag its
+corners on the map to reshape it.
+
+15
+00:01:03,871 --> 00:01:07,663
+The fee and minimum you save for each
+zone are what customers pay at checkout.
+
+16
+00:01:07,723 --> 00:01:11,067
+After a change, start a delivery
+order on your site to check.
+
+17
+00:01:13,177 --> 00:01:16,197
+That's it. Your delivery zones are set.
