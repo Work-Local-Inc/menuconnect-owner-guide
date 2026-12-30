@@ -9,7 +9,9 @@
   <!-- Opened from a printed slip. Not linked from the rest of the site on purpose.
        Google's button names come from its own help page, read 2026-12-30:
        https://support.google.com/business/answer/3403100?hl=en
-       https://support.google.com/business/answer/3403100?hl=fr-CA -->
+       https://support.google.com/business/answer/3403100?hl=fr-CA
+       The pictures are Google's own screens, taken 2026-12-30 in our browser, with every name,
+       email address and photo covered. The red rings are ours. -->
   <style>
     :root {
       --red: #ff4545;
@@ -159,6 +161,10 @@
     }
     .route b { color: var(--navy); }
     .route svg { display: inline-block; width: 20px; height: 20px; vertical-align: -4px; }
+    .route li:has(img) { padding-bottom: 22px; }
+    .route li:has(img):last-child { padding-bottom: 0; }
+    .route img { display: block; width: 100%; max-width: 330px; height: auto; margin-top: 9px; border: 1px solid var(--line); border-radius: 12px; }
+    .route small { display: block; margin-top: 7px; color: var(--muted); font-size: .9375rem; line-height: 1.4; }
 
     .after { display: grid; gap: 22px; margin-top: 28px; }
     .after h2 { margin-bottom: 6px; }
@@ -172,7 +178,7 @@
       .top { padding: 20px 0 52px; }
       h1 { margin-top: 48px; }
       main { padding: 44px 0 64px; }
-      .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
       .step { padding: 24px 22px 26px; }
       .after { grid-template-columns: 1fr 2fr; gap: 18px; align-items: center; }
       .access { padding: 24px; }
@@ -242,19 +248,42 @@
           <h3><span class="num">2</span> Open your Google listing</h3>
           <p>Sign in with the Google account that owns the listing.</p>
           <a class="button" href="https://www.google.com/search?q=my+business&amp;hl=en" target="_blank" rel="noopener">Open my Google listing <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p>Don’t see your listing? Scroll down to <b>You manage these profiles</b> and tap <b>View profile</b>.</p>
           <ol class="route" role="list">
-            <li>Tap <b>More</b> <svg aria-hidden="true"><use href="#i-more"/></svg></li>
-            <li>Tap <b>Business Profile settings</b></li>
-            <li>Tap <b>People and access</b></li>
+            <li>Tap the <b>3 dots</b> <svg aria-hidden="true"><use href="#i-more"/></svg> (More)
+              <img src="/google/en-1-more.webp" width="706" height="446" loading="lazy" decoding="async"
+                alt="Buttons of a Google listing. A red ring marks the 3 dots at the top right.">
+              <small>The first two pictures show a computer. On a phone, look for the same 3 dots.</small>
+            </li>
+            <li>Tap <b>Business Profile settings</b>
+              <img src="/google/en-2-settings.webp" width="780" height="420" loading="lazy" decoding="async"
+                alt="The menu under the 3 dots. A red ring marks Business Profile settings, the first choice.">
+            </li>
+            <li>Tap <b>People and access</b>
+              <img src="/google/en-3-people.webp" width="780" height="580" loading="lazy" decoding="async"
+                alt="The Business Profile settings screen. A red ring marks People and access, the first row.">
+            </li>
           </ol>
         </section>
         <section class="step">
           <h3><span class="num">3</span> Add us as a manager</h3>
           <ol class="route" role="list">
-            <li>Tap <b>Add</b></li>
-            <li>Paste <b>brian@menu.ca</b></li>
-            <li>Choose <b>Manager</b></li>
-            <li>Tap <b>Invite</b></li>
+            <li>Tap <b>Add</b>
+              <img src="/google/en-4-add.webp" width="780" height="634" loading="lazy" decoding="async"
+                alt="The People and access screen. A red ring marks Add, above the list of people.">
+            </li>
+            <li>Paste <b>brian@menu.ca</b>
+              <img src="/google/en-5-email.webp" width="780" height="276" loading="lazy" decoding="async"
+                alt="The Add person form. A red ring marks the Email address box, with brian@menu.ca in it.">
+            </li>
+            <li>Choose <b>Manager</b>
+              <img src="/google/en-6-manager.webp" width="780" height="526" loading="lazy" decoding="async"
+                alt="The Access choices, Owner and Manager. A red ring marks Manager, which is selected.">
+            </li>
+            <li>Tap <b>Invite</b>
+              <img src="/google/en-7-invite.webp" width="780" height="320" loading="lazy" decoding="async"
+                alt="The bottom of the form. A red ring marks the Invite button, next to Cancel.">
+            </li>
           </ol>
         </section>
       </div>
@@ -287,19 +316,42 @@
           <h3><span class="num">2</span> Ouvrez votre fiche Google</h3>
           <p>Connectez-vous avec le compte Google propriétaire de la fiche.</p>
           <a class="button" href="https://www.google.com/search?q=my+business&amp;hl=fr-CA" target="_blank" rel="noopener">Ouvrir ma fiche Google <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p>Vous ne voyez pas votre fiche? Descendez jusqu’à <b>Vous gérez ces profils</b> et touchez <b>Afficher le profil</b>.</p>
           <ol class="route" role="list">
-            <li>Touchez <b>Plus</b> <svg aria-hidden="true"><use href="#i-more"/></svg></li>
-            <li>Touchez <b>Paramètres du profil d’entreprise</b></li>
-            <li>Touchez <b>Personnes et accès</b></li>
+            <li>Touchez les <b>3 points</b> <svg aria-hidden="true"><use href="#i-more"/></svg> (Plus)
+              <img src="/google/fr-1-more.webp" width="706" height="446" loading="lazy" decoding="async"
+                alt="Boutons d’une fiche Google. Un cercle rouge entoure les 3 points, en haut à droite.">
+              <small>Les deux premières images montrent un ordinateur. Sur un téléphone, cherchez les mêmes 3 points.</small>
+            </li>
+            <li>Touchez <b>Paramètres du profil d’entreprise</b>
+              <img src="/google/fr-2-settings.webp" width="816" height="420" loading="lazy" decoding="async"
+                alt="Le menu sous les 3 points. Un cadre rouge entoure Paramètres du profil d’entreprise, le premier choix.">
+            </li>
+            <li>Touchez <b>Personnes et accès</b>
+              <img src="/google/fr-3-people.webp" width="780" height="660" loading="lazy" decoding="async"
+                alt="L’écran Paramètres du profil d’entreprise. Un cadre rouge entoure Personnes et accès, la première ligne.">
+            </li>
           </ol>
         </section>
         <section class="step">
           <h3><span class="num">3</span> Ajoutez-nous comme gestionnaire</h3>
           <ol class="route" role="list">
-            <li>Touchez <b>Ajouter</b></li>
-            <li>Collez <b>brian@menu.ca</b></li>
-            <li>Choisissez <b>Gestionnaire</b></li>
-            <li>Touchez <b>Inviter</b></li>
+            <li>Touchez <b>Ajouter</b>
+              <img src="/google/fr-4-add.webp" width="780" height="634" loading="lazy" decoding="async"
+                alt="L’écran Personnes et accès. Un cadre rouge entoure Ajouter, au-dessus de la liste des personnes.">
+            </li>
+            <li>Collez <b>brian@menu.ca</b>
+              <img src="/google/fr-5-email.webp" width="780" height="276" loading="lazy" decoding="async"
+                alt="Le formulaire Ajouter une personne. Un cadre rouge entoure la case Adresse de courriel, qui contient brian@menu.ca.">
+            </li>
+            <li>Choisissez <b>Gestionnaire</b>
+              <img src="/google/fr-6-manager.webp" width="780" height="606" loading="lazy" decoding="async"
+                alt="Les choix d’accès, Propriétaire et Gestionnaire. Un cadre rouge entoure Gestionnaire, qui est sélectionné.">
+            </li>
+            <li>Touchez <b>Inviter</b>
+              <img src="/google/fr-7-invite.webp" width="780" height="320" loading="lazy" decoding="async"
+                alt="Le bas du formulaire. Un cadre rouge entoure le bouton Inviter, à côté d’Annuler.">
+            </li>
           </ol>
         </section>
       </div>
@@ -314,7 +366,7 @@
         </div>
       </div>
       <div class="help note">
-        <p>Sur certains téléphones, Google écrit plutôt «&nbsp;Utilisateurs et accès&nbsp;» et «&nbsp;Administrateur&nbsp;».</p>
+        <p>Sur certains téléphones, Google écrit plutôt «&nbsp;Paramètres de la fiche d’établissement&nbsp;», «&nbsp;Utilisateurs et accès&nbsp;» et «&nbsp;Administrateur&nbsp;».</p>
         <p>Vous ne trouvez pas Personnes et accès dans votre navigateur? Regardez dans l’appli Google Maps.</p>
         <p>Un problème? <a href="mailto:restaurants@menu.ca?subject=Fiche%20Google">Écrivez-nous</a></p>
       </div>
