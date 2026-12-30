@@ -78,20 +78,30 @@
     h1 em { color: #ff7373; font-style: normal; }
     .why { max-width: 36em; margin-top: 14px; color: #d8e4e8; font-size: 1.125rem; }
 
-    main { padding: 30px 0 44px; }
+    ::selection { background: var(--yellow); color: var(--navy); }
+
+    main { padding: 26px 0 44px; }
     h2 { margin-bottom: 16px; font-size: 1.6rem; }
-    .watch { width: min(100%, 360px); margin: 0 auto 34px; }
-    .watch h2 { margin-bottom: 4px; }
-    .watch p { margin-bottom: 12px; }
-    .watch video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; background: var(--navy); }
-    .player { position: relative; }
+    .steps-head { margin-top: 36px; }
+    .watch-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin-bottom: 12px; }
+    .watch-head h2 { margin: 0; }
+    .player { position: relative; overflow: hidden; border-radius: 22px; background: var(--navy); color: var(--white); }
+    .player a { color: inherit; }
+    .player video { display: block; width: 100%; max-width: 360px; height: auto; aspect-ratio: 9 / 16; margin-inline: auto; background: var(--navy); }
+    /* On a phone the video waits in a short strip, so step 1 is close. A tap opens it to full height. */
+    .player:has(.play:not([hidden])) { aspect-ratio: 16 / 10; }
+    .player:has(.play:not([hidden])) video { visibility: hidden; }
     .play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .play[hidden] { display: none; }
-    .play svg { width: 88px; height: 88px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 5px var(--white), 0 8px 24px rgba(0,0,0,.45); }
+    .play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 90%; }
+    .play svg { position: relative; justify-self: end; margin: 14% 11% 0 0; width: 92px; height: 92px; border-radius: 50%; border: 5px solid var(--white); background: var(--red); box-shadow: 0 6px 18px rgba(0,0,0,.3); transition: transform .18s cubic-bezier(.2,.8,.2,1); }
+    .play:hover svg { transform: scale(1.05); }
+    .play:active svg { transform: scale(.96); }
+    .play:focus-visible { outline-offset: -6px; outline-color: var(--yellow); }
 
     .steps { display: grid; gap: 14px; }
-    .step { padding: 20px 18px 22px; border: 1px solid var(--line); border-radius: 22px; background: var(--white); }
-    .step h3 { display: flex; align-items: center; gap: 12px; font-size: 1.28rem; }
+    .step { padding: 20px 16px 20px; border: 1px solid var(--line); border-radius: 22px; background: var(--white); }
+    .step h3 { display: flex; align-items: center; gap: 12px; font-size: 1.4rem; }
     .num {
       display: grid;
       flex: none;
@@ -104,7 +114,8 @@
       font-size: 1.1rem;
       letter-spacing: 0;
     }
-    .step > p { margin-top: 12px; }
+    .step > p { max-width: 38em; margin-top: 12px; }
+    .step > .aside { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--mist); }
     .address {
       display: block;
       width: 100%;
@@ -141,39 +152,42 @@
     .button[hidden] { display: none; }
     .button.dark { background: var(--navy); color: var(--white); }
     .button svg { flex: none; width: 19px; height: 19px; }
+    .button { transition: background-color .15s ease-out; }
+    .button:hover { background: #ff6161; }
+    .button.dark:hover { background: #1a3a4c; }
+    .button:active { background: #f03636; }
+    .button.dark:active { background: #06151f; }
     .note { color: var(--muted); font-size: 1rem; }
     .note:empty { display: none; }
 
-    /* What to tap in Google, in order. A route, so it does not look like buttons. */
-    .route { margin-top: 18px; padding: 0; list-style: none; }
-    .route li { position: relative; padding: 0 0 14px 28px; }
+    /* What to tap in Google, in order. Solid dots on a line: hollow ones look like Google's own round choices. */
+    .route { margin-top: 22px; padding: 0; list-style: none; }
+    .route li { position: relative; padding: 0 0 26px 24px; }
     .route li:last-child { padding-bottom: 0; }
     .route li::before {
       content: "";
       position: absolute;
-      top: .36em;
-      left: 2px;
-      width: 16px;
-      height: 16px;
-      border: 3px solid var(--teal);
+      top: .5em;
+      left: 0;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
-      background: var(--white);
+      background: var(--teal);
     }
     .route li:not(:last-child)::after {
       content: "";
       position: absolute;
-      top: calc(.36em + 16px);
-      bottom: -.36em;
-      left: 9px;
+      top: calc(.5em + 12px);
+      bottom: -.5em;
+      left: 5px;
       width: 2px;
       background: #a9d3ce;
     }
     .route b { color: var(--navy); }
-    .route svg { display: inline-block; width: 20px; height: 20px; vertical-align: -4px; }
-    .route li:has(img) { padding-bottom: 22px; }
-    .route li:has(img):last-child { padding-bottom: 0; }
-    .route img { display: block; width: 100%; max-width: 330px; height: auto; margin-top: 9px; border: 1px solid var(--line); border-radius: 12px; }
-    .route small { display: block; margin-top: 7px; color: var(--muted); font-size: .9375rem; line-height: 1.4; }
+    .tap { display: block; font-size: 1.25rem; line-height: 1.35; }
+    .tap svg { display: inline-block; width: 22px; height: 22px; vertical-align: -4px; }
+    .route img { position: relative; z-index: 1; display: block; width: calc(100% + 24px); max-width: 480px; height: auto; margin: 10px 0 0 -24px; border: 1px solid var(--line); border-radius: 12px; background: var(--mist); }
+    .route small { position: relative; z-index: 1; display: block; margin: 8px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.4; }
 
     .after { display: grid; gap: 22px; margin-top: 28px; }
     .after h2 { margin-bottom: 6px; }
@@ -183,15 +197,36 @@
     .help a { display: inline-block; padding: 10px 0; color: var(--navy); font-weight: 700; text-underline-offset: 3px; }
 
     @media (min-width: 380px) { .langs label { padding: 0 14px; } }
+    @media (min-width: 600px) {
+      .player:has(.play:not([hidden])) { aspect-ratio: 2 / 1; }
+      .step { padding: 26px 26px 28px; }
+      .step .button, .address { max-width: 340px; }
+      .route img { width: 100%; margin-left: 0; }
+    }
     @media (min-width: 960px) {
       .top { padding: 20px 0 52px; }
       h1 { margin-top: 48px; }
-      main { padding: 44px 0 64px; }
-      .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
-      .step { padding: 24px 22px 26px; }
-      .after { grid-template-columns: 1fr 2fr; gap: 18px; align-items: center; }
+      main { padding: 48px 0 72px; }
+      /* The steps on the left, the video beside them all the way down. */
+      main > div { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 56px; }
+      main > div > * { grid-column: 1; }
+      main > div > .watch { grid-column: 2; grid-row: 1 / span 5; align-self: start; position: sticky; top: 28px; }
+      .watch-head { display: block; }
+      .steps-head { margin-top: 0; }
+      .player:has(.play:not([hidden])) { aspect-ratio: 9 / 16; }
+      .play img { object-position: 50% 50%; }
+      .play svg { justify-self: center; margin: 0; }
+      /* What to tap on the left, its picture beside it. */
+      .route li:has(img) { display: grid; grid-template-columns: 184px minmax(0, 1fr); column-gap: 24px; }
+      .route li:has(img)::after { bottom: -.5em; }
+      .route img, .route small { grid-column: 2; }
+      .route img { max-width: none; margin-top: 2px; }
+      .after > :first-child { padding-top: 24px; }
+      .steps { gap: 18px; }
+      .after { grid-template-columns: 1fr 1.5fr; gap: 28px; align-items: start; margin-top: 34px; }
       .access { padding: 24px; }
     }
+    @media (prefers-reduced-motion: reduce) { .play svg, .button { transition: none; } }
   </style>
 </head>
 <body>
@@ -246,17 +281,16 @@
   <main class="shell">
     <div class="en" lang="en">
       <section class="watch">
-        <h2>Watch how</h2>
-        <p class="note">45 seconds. No sound.</p>
+        <div class="watch-head"><h2>Watch how</h2> <p class="note">45 seconds. No sound.</p></div>
         <div class="player">
         <video controls playsinline preload="none" width="1080" height="1920" poster="/google/en-video.jpg" aria-label="Video without sound. It shows the same 3 steps as the pictures below.">
           <source src="/google/en-video.mp4" type="video/mp4">
           <a href="/google/en-video.mp4">Watch the video</a>
         </video>
-        <button class="play" type="button" aria-label="Watch the video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 6.8v10.4L17.6 12z" fill="#fff"/></svg></button>
+        <button class="play" type="button" aria-label="Watch the video" hidden><img src="/google/en-video.jpg" width="720" height="1280" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 6.8v10.4L17.6 12z" fill="#fff"/></svg></button>
         </div>
       </section>
-      <h2>Follow the 3 steps</h2>
+      <h2 class="steps-head">Follow the 3 steps</h2>
       <div class="steps">
         <section class="step">
           <h3><span class="num">1</span> Copy our email address</h3>
@@ -266,20 +300,20 @@
         </section>
         <section class="step">
           <h3><span class="num">2</span> Open your Google listing</h3>
-          <p>Sign in with the Google account that owns the listing.</p>
+          <p>Sign in with the Google account that owns the listing. Google opens in a new tab, so come back here to see what to tap next.</p>
           <a class="button" href="https://www.google.com/search?q=my+business&amp;hl=en" target="_blank" rel="noopener">Open my Google listing <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <p>Don’t see your listing? Scroll down to <b>You manage these profiles</b> and tap <b>View profile</b>.</p>
+          <p class="aside">Don’t see your listing? Scroll down to <b>You manage these profiles</b> and tap <b>View profile</b>.</p>
           <ol class="route" role="list">
-            <li>Tap the <b>3 dots</b> <svg aria-hidden="true"><use href="#i-more"/></svg> (More)
+            <li><span class="tap">Tap the <b>3 dots</b> <svg aria-hidden="true"><use href="#i-more"/></svg> (More)</span>
               <img src="/google/en-1-more.webp" width="706" height="446" loading="lazy" decoding="async"
                 alt="Buttons of a Google listing. A red ring and a red arrow point to the 3 dots at the top right.">
               <small>The first two pictures show a computer. On a phone, look for the same 3 dots.</small>
             </li>
-            <li>Tap <b>Business Profile settings</b>
+            <li><span class="tap">Tap <b>Business Profile settings</b></span>
               <img src="/google/en-2-settings.webp" width="780" height="420" loading="lazy" decoding="async"
                 alt="The menu under the 3 dots. A red ring and a red arrow point to Business Profile settings, the first choice.">
             </li>
-            <li>Tap <b>People and access</b>
+            <li><span class="tap">Tap <b>People and access</b></span>
               <img src="/google/en-3-people.webp" width="780" height="580" loading="lazy" decoding="async"
                 alt="The Business Profile settings screen. A red ring and a red arrow point to People and access, the first row.">
             </li>
@@ -287,20 +321,21 @@
         </section>
         <section class="step">
           <h3><span class="num">3</span> Add us as a manager</h3>
+          <p>You stay the owner. You can remove us whenever you want.</p>
           <ol class="route" role="list">
-            <li>Tap <b>Add</b>
+            <li><span class="tap">Tap <b>Add</b></span>
               <img src="/google/en-4-add.webp" width="780" height="634" loading="lazy" decoding="async"
                 alt="The People and access screen. A red ring and a red arrow point to Add, above the list of people.">
             </li>
-            <li>Paste <b>brian@menu.ca</b>
+            <li><span class="tap">Paste <b>brian@menu.ca</b></span>
               <img src="/google/en-5-email.webp" width="780" height="276" loading="lazy" decoding="async"
                 alt="The Add person form. A red ring and a red arrow point to the Email address box, with brian@menu.ca in it.">
             </li>
-            <li>Choose <b>Manager</b>
+            <li><span class="tap">Choose <b>Manager</b></span>
               <img src="/google/en-6-manager.webp" width="780" height="526" loading="lazy" decoding="async"
                 alt="The Access choices, Owner and Manager. A red ring and a red arrow point to Manager, which is selected.">
             </li>
-            <li>Tap <b>Invite</b>
+            <li><span class="tap">Tap <b>Invite</b></span>
               <img src="/google/en-7-invite.webp" width="780" height="320" loading="lazy" decoding="async"
                 alt="The bottom of the form. A red ring and a red arrow point to the Invite button, next to Cancel.">
             </li>
@@ -325,17 +360,16 @@
 
     <div class="fr" lang="fr-CA">
       <section class="watch">
-        <h2>Regardez comment faire</h2>
-        <p class="note">45 secondes. Sans son.</p>
+        <div class="watch-head"><h2>Regardez comment faire</h2> <p class="note">45 secondes. Sans son.</p></div>
         <div class="player">
         <video controls playsinline preload="none" width="1080" height="1920" poster="/google/fr-video.jpg" aria-label="Vidéo sans son. Elle montre les mêmes 3 étapes que les images ci-dessous.">
           <source src="/google/fr-video.mp4" type="video/mp4">
           <a href="/google/fr-video.mp4">Regarder la vidéo</a>
         </video>
-        <button class="play" type="button" aria-label="Regarder la vidéo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 6.8v10.4L17.6 12z" fill="#fff"/></svg></button>
+        <button class="play" type="button" aria-label="Regarder la vidéo" hidden><img src="/google/fr-video.jpg" width="720" height="1280" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 6.8v10.4L17.6 12z" fill="#fff"/></svg></button>
         </div>
       </section>
-      <h2>Suivez les 3 étapes</h2>
+      <h2 class="steps-head">Suivez les 3 étapes</h2>
       <div class="steps">
         <section class="step">
           <h3><span class="num">1</span> Copiez notre adresse courriel</h3>
@@ -345,20 +379,20 @@
         </section>
         <section class="step">
           <h3><span class="num">2</span> Ouvrez votre fiche Google</h3>
-          <p>Connectez-vous avec le compte Google propriétaire de la fiche.</p>
+          <p>Connectez-vous avec le compte Google propriétaire de la fiche. Google s’ouvre dans un nouvel onglet&nbsp;: revenez ici pour voir quoi toucher ensuite.</p>
           <a class="button" href="https://www.google.com/search?q=my+business&amp;hl=fr-CA" target="_blank" rel="noopener">Ouvrir ma fiche Google <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <p>Vous ne voyez pas votre fiche? Descendez jusqu’à <b>Vous gérez ces profils</b> et touchez <b>Afficher le profil</b>.</p>
+          <p class="aside">Vous ne voyez pas votre fiche? Descendez jusqu’à <b>Vous gérez ces profils</b> et touchez <b>Afficher le profil</b>.</p>
           <ol class="route" role="list">
-            <li>Touchez les <b>3 points</b> <svg aria-hidden="true"><use href="#i-more"/></svg> (Plus)
+            <li><span class="tap">Touchez les <b>3 points</b> <svg aria-hidden="true"><use href="#i-more"/></svg> (Plus)</span>
               <img src="/google/fr-1-more.webp" width="706" height="446" loading="lazy" decoding="async"
                 alt="Boutons d’une fiche Google. Un cercle et une flèche rouges montrent les 3 points, en haut à droite.">
               <small>Les deux premières images montrent un ordinateur. Sur un téléphone, cherchez les mêmes 3 points.</small>
             </li>
-            <li>Touchez <b>Paramètres du profil d’entreprise</b>
+            <li><span class="tap">Touchez <b>Paramètres du profil d’entreprise</b></span>
               <img src="/google/fr-2-settings.webp" width="816" height="420" loading="lazy" decoding="async"
                 alt="Le menu sous les 3 points. Un cadre et une flèche rouges montrent Paramètres du profil d’entreprise, le premier choix.">
             </li>
-            <li>Touchez <b>Personnes et accès</b>
+            <li><span class="tap">Touchez <b>Personnes et accès</b></span>
               <img src="/google/fr-3-people.webp" width="780" height="660" loading="lazy" decoding="async"
                 alt="L’écran Paramètres du profil d’entreprise. Un cadre et une flèche rouges montrent Personnes et accès, la première ligne.">
             </li>
@@ -366,20 +400,21 @@
         </section>
         <section class="step">
           <h3><span class="num">3</span> Ajoutez-nous comme gestionnaire</h3>
+          <p>Vous restez propriétaire. Vous pouvez nous retirer quand vous voulez.</p>
           <ol class="route" role="list">
-            <li>Touchez <b>Ajouter</b>
+            <li><span class="tap">Touchez <b>Ajouter</b></span>
               <img src="/google/fr-4-add.webp" width="780" height="634" loading="lazy" decoding="async"
                 alt="L’écran Personnes et accès. Un cadre et une flèche rouges montrent Ajouter, au-dessus de la liste des personnes.">
             </li>
-            <li>Collez <b>brian@menu.ca</b>
+            <li><span class="tap">Collez <b>brian@menu.ca</b></span>
               <img src="/google/fr-5-email.webp" width="780" height="276" loading="lazy" decoding="async"
                 alt="Le formulaire Ajouter une personne. Un cadre et une flèche rouges montrent la case Adresse de courriel, qui contient brian@menu.ca.">
             </li>
-            <li>Choisissez <b>Gestionnaire</b>
+            <li><span class="tap">Choisissez <b>Gestionnaire</b></span>
               <img src="/google/fr-6-manager.webp" width="780" height="606" loading="lazy" decoding="async"
                 alt="Les choix d’accès, Propriétaire et Gestionnaire. Un cadre et une flèche rouges montrent Gestionnaire, qui est sélectionné.">
             </li>
-            <li>Touchez <b>Inviter</b>
+            <li><span class="tap">Touchez <b>Inviter</b></span>
               <img src="/google/fr-7-invite.webp" width="780" height="320" loading="lazy" decoding="async"
                 alt="Le bas du formulaire. Un cadre et une flèche rouges montrent le bouton Inviter, à côté d’Annuler.">
             </li>
@@ -434,6 +469,7 @@
       button.hidden = false;
       button.addEventListener('click', function () {
         button.hidden = true;
+        button.parentNode.classList.add('open');
         video.controls = true;
         video.focus();
         var started = video.play();
